@@ -2,7 +2,10 @@
 
 export default function Overlay() {
   return (
-    <div className="fixed inset-0 w-full h-full pointer-events-none flex flex-col justify-between p-8 md:p-16 z-10 text-white select-none">
+    <div
+      suppressHydrationWarning
+      className="fixed inset-0 w-full h-full pointer-events-none flex flex-col justify-between p-8 md:p-16 z-10 text-white select-none"
+    >
       {/* Header / Navbar */}
       <header className="flex justify-between items-center w-full">
         <div className="pointer-events-auto">

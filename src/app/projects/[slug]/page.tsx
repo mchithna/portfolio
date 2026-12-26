@@ -43,7 +43,7 @@ export default async function ProjectPage({
   return (
     <main id="main" className="case-main page-wrap">
       <p className="stamp">
-        <Link href="/#projects">← Projects</Link>
+        <Link href="/projects">← Projects</Link>
       </p>
       <h1>{project.title}</h1>
       <p className="hero-bio">{project.summary}</p>

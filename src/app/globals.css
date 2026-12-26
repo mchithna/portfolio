@@ -51,7 +51,7 @@ html.dark {
 }
 
 html {
-  scroll-padding-top: calc(var(--header-h) + 0.75rem);
+  scroll-padding-top: var(--header-h);
   background: var(--bg);
   color: var(--ink);
 }
@@ -212,7 +212,10 @@ a {
 
 .hero,
 .section {
-  padding: 3.5rem 0 4.5rem;
+  min-height: calc(100dvh - var(--header-h));
+  padding: 2.75rem 0 3.25rem;
+  display: flex;
+  flex-direction: column;
 }
 
 .meta-bar {
@@ -323,11 +326,26 @@ a {
   margin-bottom: 1.75rem;
 }
 
-.section h2 {
+.section-head-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1rem;
+}
+
+.section h2,
+.showcase-title {
   margin: 0;
   font-size: clamp(1.8rem, 4vw, 2.8rem);
   letter-spacing: -0.04em;
   line-height: 1.05;
+}
+
+.showcase-main .section-head {
+  margin-top: 1rem;
+}
+
+.empty-filter {
+  color: var(--ink-muted);
 }
 
 .rule {
@@ -355,15 +373,22 @@ a {
   border-color: var(--ink);
 }
 
-.project-list {
+.project-list,
+.project-featured-list,
+.project-grid {
   display: grid;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .project-card {
   background: var(--surface);
   border: 1px solid var(--line);
   padding: 1rem;
+}
+
+.project-card-featured {
+  display: grid;
+  gap: 1rem;
 }
 
 .project-frame {
@@ -417,8 +442,17 @@ a {
   letter-spacing: -0.03em;
 }
 
-.project-card p {
+.project-card p,
+.project-card ul {
   margin: 0 0 0.75rem;
+}
+
+.project-grid .project-card h3 {
+  font-size: 1.2rem;
+}
+
+.project-grid .project-frame {
+  margin-bottom: 0.85rem;
 }
 
 .role-block {
@@ -468,6 +502,12 @@ a {
 .contact-panel {
   border-top: 1px solid var(--line);
   padding-top: 1.5rem;
+  max-width: 40rem;
+}
+
+.contact-panel p:first-child {
+  font-size: 1.2rem;
+  max-width: 32rem;
 }
 
 .site-footer {
@@ -539,8 +579,31 @@ a {
     grid-template-columns: 1fr 1fr;
   }
 
-  .cert-grid {
-    grid-template-columns: repeat(3, 1fr);
+  .cert-grid,
+  .project-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .project-card-featured {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: start;
+  }
+
+  .project-card-featured .project-frame {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 639px) {
+  .section-head-row {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 839px) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

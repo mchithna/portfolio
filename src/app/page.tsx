@@ -4,6 +4,7 @@ import { profile } from "../../content/profile";
 import { projects } from "../../content/projects";
 import { CopyEmail } from "@/components/copy-email";
 import { LocalTime } from "@/components/local-time";
+import Link from "next/link";
 import { ProjectList } from "@/components/project-list";
 import { SpecimenPlate } from "@/components/specimen-plate";
 
@@ -16,6 +17,7 @@ const headlineLines = [
 ];
 
 export default function HomePage() {
+  const featuredProjects = projects.filter((project) => project.featured);
   const featured = certifications.filter((item) => item.featured);
   const badges = certifications.filter((item) => !item.featured);
 
@@ -78,15 +80,20 @@ export default function HomePage() {
       <hr className="rule page-wrap" data-motion="rule" />
 
       <section id="projects" className="section page-wrap">
-        <div className="section-head">
-          <p className="section-index">02 / Projects</p>
-          <h2>
-            <span className="line-mask">
-              <span className="line">Solo, team, and hackathon work.</span>
-            </span>
-          </h2>
+        <div className="section-head section-head-row">
+          <div>
+            <p className="section-index">02 / Projects</p>
+            <h2>
+              <span className="line-mask">
+                <span className="line">Selected work.</span>
+              </span>
+            </h2>
+          </div>
+          <Link className="btn" href="/projects">
+            All projects →
+          </Link>
         </div>
-        <ProjectList projects={projects} />
+        <ProjectList projects={featuredProjects} variant="featured" />
       </section>
 
       <hr className="rule page-wrap" data-motion="rule" />

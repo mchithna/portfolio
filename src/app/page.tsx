@@ -14,7 +14,7 @@ export default function HomePage() {
 
   return (
     <main id="main">
-      <HeroLanding profile={profile} />
+      <HeroLanding profile={profile} projects={featuredProjects} />
 
       <hr className="rule page-wrap" data-motion="rule" />
 

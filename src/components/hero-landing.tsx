@@ -1,7 +1,13 @@
-import type { Profile } from "../../content/schema";
+import type { Profile, Project } from "../../content/schema";
 import { RetroPc } from "./retro-pc";
 
-export function HeroLanding({ profile }: { profile: Profile }) {
+export function HeroLanding({
+  profile,
+  projects,
+}: {
+  profile: Profile;
+  projects: Project[];
+}) {
   return (
     <section id="home" className="hero page-wrap">
       <div className="hero-stage">
@@ -34,7 +40,7 @@ export function HeroLanding({ profile }: { profile: Profile }) {
             <span>LinkedIn · {profile.linkedinUrl}</span>
           </p>
         </div>
-        <RetroPc />
+        <RetroPc profile={profile} projects={projects} />
       </div>
     </section>
   );

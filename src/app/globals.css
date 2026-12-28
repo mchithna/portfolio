@@ -295,6 +295,13 @@ a {
   width: min(100%, 38rem);
 }
 
+.retro-clip-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
 .retro-stage {
   position: relative;
   width: 100%;
@@ -327,15 +334,13 @@ a {
 .retro-glare {
   position: absolute;
   inset: 0;
-}
-
-.retro-glass {
-  -webkit-mask-image: url("/retro/crt-screen-mask.png");
-  mask-image: url("/retro/crt-screen-mask.png");
+  -webkit-mask-image: url("/retro/crt-screen-mask.png?v=curve2");
+  mask-image: url("/retro/crt-screen-mask.png?v=curve2");
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
+  mask-mode: alpha;
 }
 
 .retro-glare {
@@ -346,10 +351,10 @@ a {
 
 .retro-desktop {
   position: absolute;
-  left: 12.658%;
-  top: 15.459%;
-  width: 57.089%;
-  height: 41.667%;
+  left: 12.405%;
+  top: 15.097%;
+  width: 57.722%;
+  height: 42.391%;
   container-type: size;
   overflow: hidden;
   background:
@@ -425,17 +430,32 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 11.5cqh;
-  min-height: 1.15rem;
-  padding: 0 0.28rem;
-  background: linear-gradient(#f3eee4, #d8d0c0);
-  border-top: 1px solid #fbf7f0;
+  height: 14.4cqh;
+  min-height: 1.36rem;
+  padding: 0.5rem 1.45rem 0.82rem;
+  align-items: flex-start;
+  background: transparent;
   color: #2b2722;
   font-size: clamp(0.48rem, 3.1cqw, 0.66rem);
 }
 
-.retro-start-wrap {
+.retro-taskbar::before {
+  content: "";
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  top: 0;
+  bottom: -22%;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(#f3eee4, #d8d0c0);
+  clip-path: url("#retro-taskbar-curve");
+}
+
+.retro-start-wrap,
+.retro-clock {
   position: relative;
+  z-index: 1;
 }
 
 .retro-start {

@@ -136,10 +136,11 @@ function TerminalApp({
     "Type help for commands.",
   ]);
   const [value, setValue] = useState("");
-  const endRef = useRef<HTMLDivElement>(null);
+  const logRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ block: "end" });
+    const log = logRef.current;
+    if (log) log.scrollTop = log.scrollHeight;
   }, [lines]);
 
   function run(command: string) {
@@ -174,11 +175,10 @@ function TerminalApp({
 
   return (
     <div className="retro-terminal">
-      <div className="retro-terminal-log">
+      <div className="retro-terminal-log" ref={logRef}>
         {lines.map((line, index) => (
           <p key={`${line}-${index}`}>{line}</p>
         ))}
-        <div ref={endRef} />
       </div>
       <form onSubmit={onSubmit}>
         <label className="sr-only" htmlFor="retro-terminal-input">
@@ -258,6 +258,13 @@ export function RetroPc({
 
   return (
     <figure className="retro-pc">
+      <svg className="retro-clip-defs" aria-hidden="true">
+        <defs>
+          <clipPath id="retro-taskbar-curve" clipPathUnits="objectBoundingBox">
+            <path d="M0,0.08 Q0.5,0.22 1,0.08 L1,1 L0,1 Z" />
+          </clipPath>
+        </defs>
+      </svg>
       <div className="retro-stage">
         <Image
           className="retro-photo retro-photo-light"

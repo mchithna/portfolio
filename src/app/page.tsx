@@ -3,18 +3,9 @@ import { education } from "../../content/education";
 import { profile } from "../../content/profile";
 import { projects } from "../../content/projects";
 import { CopyEmail } from "@/components/copy-email";
-import { LocalTime } from "@/components/local-time";
+import { HeroLanding } from "@/components/hero-landing";
 import Link from "next/link";
 import { ProjectList } from "@/components/project-list";
-import { SpecimenPlate } from "@/components/specimen-plate";
-
-const headlineLines = [
-  "Designing cloud-native",
-  "systems, security-first",
-  "backends, and clean",
-  "architectures—from spec",
-  "to shipped product.",
-];
 
 export default function HomePage() {
   const featuredProjects = projects.filter((project) => project.featured);
@@ -23,59 +14,7 @@ export default function HomePage() {
 
   return (
     <main id="main">
-      <section id="home" className="hero page-wrap">
-        <div className="meta-bar">
-          <LocalTime
-            timezone={profile.timezone}
-            location={profile.location}
-            utcLabel={profile.utcLabel}
-          />
-          <span>
-            <i className="status-dot" aria-hidden="true" />
-            {profile.status}
-          </span>
-        </div>
-
-        <div className="specimen-stage" data-motion="specimen-stage">
-          <div className="hero-copy">
-            <h1>
-              <span className="headline-flow">{profile.headline}</span>
-              <span className="headline-lines" aria-hidden="true">
-                {headlineLines.map((line) => (
-                  <span className="line-mask" key={line}>
-                    <span className="line">{line}</span>
-                  </span>
-                ))}
-              </span>
-            </h1>
-            <p className="hero-bio">{profile.bio}</p>
-            <div className="hero-actions">
-              <a className="btn" href="#projects">
-                View Projects ↓
-              </a>
-              <span className="btn-ghost">GitHub ↗ · {profile.githubUrl}</span>
-              <span className="btn-ghost">LinkedIn ↗ · {profile.linkedinUrl}</span>
-            </div>
-            <div className="specimen-beats">
-              <article>
-                <p className="stamp">01 · Spec</p>
-                <p>[TODO] How you start from schemas, contracts, and constraints.</p>
-              </article>
-              <article>
-                <p className="stamp">02 · Boundaries</p>
-                <p>[TODO] How you draw security and service boundaries.</p>
-              </article>
-              <article>
-                <p className="stamp">03 · Ship</p>
-                <p>[TODO] How you lead a build through to a shipped product.</p>
-              </article>
-            </div>
-          </div>
-          <div className="specimen-sticky">
-            <SpecimenPlate />
-          </div>
-        </div>
-      </section>
+      <HeroLanding profile={profile} />
 
       <hr className="rule page-wrap" data-motion="rule" />
 

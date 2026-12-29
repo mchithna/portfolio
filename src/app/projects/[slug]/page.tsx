@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import FlagshipCaseStudy from "../../../../content/projects/todo-flagship.mdx";
 import { getProject, projects } from "../../../../content/projects";
+import { OsWindow } from "@/components/os-window";
 import { SpecimenPlate } from "@/components/specimen-plate";
 
 const caseStudies = {
@@ -42,15 +43,17 @@ export default async function ProjectPage({
 
   return (
     <main id="main" className="case-main page-wrap">
-      <p className="stamp">
-        <Link href="/projects">← Projects</Link>
+      <p className="os-label">
+        <Link href="/projects">Back to archive</Link>
       </p>
-      <h1>{project.title}</h1>
-      <p className="hero-bio">{project.summary}</p>
-      <div className="project-frame" data-motion="project-frame">
-        <SpecimenPlate />
-      </div>
-      <CaseStudy />
+      <OsWindow title={`${project.slug}.case`}>
+        <h1>{project.title}</h1>
+        <p className="hero-bio">{project.summary}</p>
+        <div className="project-frame" data-motion="project-frame">
+          <SpecimenPlate />
+        </div>
+        <CaseStudy />
+      </OsWindow>
     </main>
   );
 }

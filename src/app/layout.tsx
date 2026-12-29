@@ -33,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <ThemeScript />
       </head>
-      <body>
+      <body className="mc98">
         <a className="skip-link" href="#main">
           Skip to content
         </a>

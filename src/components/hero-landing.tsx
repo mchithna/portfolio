@@ -1,5 +1,10 @@
 import type { Profile, Project } from "../../content/schema";
+import { isTodoValue, realStackLabels } from "@/lib/content-links";
+import { HeroDesk } from "./hero-desk";
+import { LocalTime } from "./local-time";
 import { RetroPc } from "./retro-pc";
+import { SocialLinks } from "./social-links";
+import { StackMarquee } from "./stack-marquee";
 
 export function HeroLanding({
   profile,
@@ -8,9 +13,18 @@ export function HeroLanding({
   profile: Profile;
   projects: Project[];
 }) {
+  const featured = projects.find(
+    (project) => project.featured && !isTodoValue(project.title),
+  );
+  const note = featured
+    ? `ask me about ${featured.title}`
+    : "ask me about selected work";
+  const stack = realStackLabels(projects.map((project) => project.stack));
+
   return (
-    <section id="home" className="hero page-wrap">
-      <div className="hero-stage">
+    <section id="home" className="hero">
+      <div className="hero-field" aria-hidden="true" />
+      <div className="page-wrap hero-stage">
         <div className="hero-identity">
           <p className="hero-kicker">
             <i className="status-dot" aria-hidden="true" />
@@ -35,13 +49,34 @@ export function HeroLanding({
               Contact
             </a>
           </div>
-          <p className="hero-socials">
-            <span>GitHub · {profile.githubUrl}</span>
-            <span>LinkedIn · {profile.linkedinUrl}</span>
-          </p>
+          <SocialLinks
+            githubUrl={profile.githubUrl}
+            linkedinUrl={profile.linkedinUrl}
+          />
         </div>
-        <RetroPc profile={profile} projects={projects} />
+        <div className="hero-machine">
+          <div className="hero-glow" aria-hidden="true" />
+          <HeroDesk note={note} />
+          <RetroPc profile={profile} projects={projects} />
+        </div>
       </div>
+      <div className="page-wrap hero-status">
+        <p>
+          <span>{profile.location}</span>
+          <span aria-hidden="true"> · </span>
+          <span>{profile.status}</span>
+          <span aria-hidden="true"> · </span>
+          <span>
+            local time{" "}
+            <LocalTime
+              timezone={profile.timezone}
+              location=""
+              utcLabel=""
+            />
+          </span>
+        </p>
+      </div>
+      <StackMarquee items={stack} />
     </section>
   );
 }

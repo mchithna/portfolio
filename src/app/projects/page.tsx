@@ -12,12 +12,12 @@ export default function ProjectsPage() {
   return (
     <main id="main" className="showcase-main">
       <section className="section page-wrap">
-        <p className="stamp">
-          <Link href="/#projects">← Home</Link>
+        <p className="os-label">
+          <Link href="/#projects">Back to desktop</Link>
         </p>
         <div className="section-head">
           <p className="section-index">Projects</p>
-          <h1 className="showcase-title">Solo, team, and hackathon work.</h1>
+          <h1 className="showcase-title">Project archive.</h1>
         </div>
         <ProjectList projects={projects} />
       </section>

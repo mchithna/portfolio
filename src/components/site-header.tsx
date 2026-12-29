@@ -24,7 +24,8 @@ export function SiteHeader() {
     const stored = localStorage.getItem("theme");
     const nextDark = stored === "dark";
     document.documentElement.classList.toggle("dark", nextDark);
-    setDark(nextDark);
+    const timeout = window.setTimeout(() => setDark(nextDark), 0);
+    return () => window.clearTimeout(timeout);
   }, []);
 
   useEffect(() => {
@@ -50,16 +51,26 @@ export function SiteHeader() {
   }, [onProjectsRoute, pathname]);
 
   function toggleTheme() {
-    const next = !document.documentElement.classList.contains("dark");
-    document.documentElement.classList.toggle("dark", next);
+    const root = document.documentElement;
+    root.classList.add("theme-switching");
+    const next = !root.classList.contains("dark");
+    root.classList.toggle("dark", next);
     localStorage.setItem("theme", next ? "dark" : "light");
     setDark(next);
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        root.classList.remove("theme-switching");
+      });
+    });
   }
 
   return (
     <header className="site-header">
       <div className="site-header-inner">
         <Link className="wordmark" href="/#home">
+          <span className="wordmark-mark" aria-hidden="true">
+            MC
+          </span>
           {profile.shortName}
         </Link>
         <nav className="nav-desktop" aria-label="Section">

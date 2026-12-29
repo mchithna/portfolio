@@ -22,14 +22,17 @@ export function LocalTime({
         hour12: false,
       }).format(new Date());
 
-    setStamp(format());
+    const timeout = window.setTimeout(() => setStamp(format()), 0);
     const id = window.setInterval(() => setStamp(format()), 30_000);
-    return () => window.clearInterval(id);
+    return () => {
+      window.clearTimeout(timeout);
+      window.clearInterval(id);
+    };
   }, [timezone]);
 
   return (
     <span>
-      {location} · {utcLabel} · {stamp}
+      {[location, utcLabel, stamp].filter(Boolean).join(" · ")}
     </span>
   );
 }

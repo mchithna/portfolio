@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { Project } from "../../content/schema";
+import { isHttpUrl } from "@/lib/content-links";
+import { OsWindow } from "./os-window";
 import { SpecimenPlate } from "./specimen-plate";
 
 export function ProjectCard({
@@ -16,16 +18,18 @@ export function ProjectCard({
   const featured = variant === "featured";
   const showPlate =
     project.preview.kind === "architecture" || (featured && showArch);
+  const cloud = project.tags.some((tag) => /cloud|aws/i.test(tag));
 
   return (
-    <article
+    <OsWindow
+      title={`${project.slug}.exe`}
       className={featured ? "project-card project-card-featured" : "project-card"}
     >
       <div className="project-frame" data-motion="project-frame">
         {showPlate ? (
           <SpecimenPlate />
         ) : (
-          <div className="project-frame-placeholder">[TODO] 16:9 screenshot</div>
+          <div className="project-frame-placeholder">{project.preview.alt}</div>
         )}
       </div>
       <div className="project-copy">
@@ -88,26 +92,37 @@ export function ProjectCard({
               {item}
             </span>
           ))}
+          {cloud ? <span className="tag tag-cloud">built with cloud services</span> : null}
         </div>
         <div className="card-links">
           {project.links.caseStudy ? (
             <Link className="btn" href={`/projects/${project.slug}`}>
-              Case Study →
+              Case study
             </Link>
           ) : null}
-          {project.links.github ? (
-            <span className="btn-ghost">{project.links.github}</span>
+          {isHttpUrl(project.links.github) ? (
+            <a className="btn-ghost" href={project.links.github} target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+          ) : (
+            <span className="btn-ghost is-pending">GitHub pending</span>
+          )}
+          {isHttpUrl(project.links.liveDemo) ? (
+            <a className="btn-ghost" href={project.links.liveDemo} target="_blank" rel="noreferrer">
+              Live
+            </a>
+          ) : project.links.liveDemo ? (
+            <span className="btn-ghost is-pending">Live pending</span>
           ) : null}
-          {project.links.liveDemo ? (
-            <span className="btn-ghost">{project.links.liveDemo}</span>
-          ) : null}
-          {project.certificateUrl ? (
-            <span className="btn-ghost">
-              View Cert ↗ · {project.certificateUrl}
-            </span>
+          {isHttpUrl(project.certificateUrl) ? (
+            <a className="btn-ghost" href={project.certificateUrl} target="_blank" rel="noreferrer">
+              View certificate
+            </a>
+          ) : project.certificateUrl ? (
+            <span className="btn-ghost is-pending">Certificate pending</span>
           ) : null}
         </div>
       </div>
-    </article>
+    </OsWindow>
   );
 }

@@ -17,7 +17,7 @@ export function CopyEmail({ email }: { email: string }) {
 
   return (
     <button className="btn-ghost" type="button" onClick={copy}>
-      {copied ? "Copied" : "Copy Email"}
+      {copied ? "Copied" : "Copy email"}
     </button>
   );
 }

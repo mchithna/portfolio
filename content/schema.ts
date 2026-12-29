@@ -1,6 +1,13 @@
 import { z } from "zod";
 
 export const projectTypeSchema = z.enum(["team", "solo", "hackathon"]);
+export const diskToneSchema = z.enum(["beige", "slate", "teal", "terracotta"]);
+export const certificationCategorySchema = z.enum([
+  "certification",
+  "course",
+  "badge",
+]);
+export const milestoneBranchSchema = z.enum(["main", "leadership", "technical"]);
 
 export const profileSchema = z.object({
   name: z.string().min(1),
@@ -23,11 +30,35 @@ export const projectSchema = z.object({
   title: z.string().min(1),
   year: z.string().min(1),
   type: projectTypeSchema,
+  category: z.string().min(1).optional(),
+  status: z.string().min(1).optional(),
+  filename: z.string().min(1).optional(),
+  diskTone: diskToneSchema.optional(),
   summary: z.string().min(1),
+  overview: z.string().min(1).optional(),
   role: z.string().min(1),
   contribution: z.string().min(1),
   stack: z.array(z.string().min(1)).min(1),
+  stackGroups: z
+    .array(
+      z.object({
+        label: z.string().min(1),
+        items: z.array(z.string().min(1)).min(1),
+      }),
+    )
+    .optional(),
   tags: z.array(z.string().min(1)).min(1),
+  features: z.array(z.string().min(1)).optional(),
+  challenges: z.array(z.string().min(1)).optional(),
+  screenshots: z
+    .array(
+      z.object({
+        src: z.string().min(1),
+        alt: z.string().min(1),
+        caption: z.string().optional(),
+      }),
+    )
+    .optional(),
   preview: z.object({
     kind: z.enum(["screenshot", "architecture"]),
     src: z.string().optional(),
@@ -37,6 +68,7 @@ export const projectSchema = z.object({
     caseStudy: z.boolean(),
     github: z.string().optional(),
     liveDemo: z.string().optional(),
+    docs: z.string().optional(),
   }),
   featured: z.boolean(),
   architecture: z
@@ -59,8 +91,25 @@ export const certificationSchema = z.object({
   name: z.string().min(1),
   issuer: z.string().min(1),
   date: z.string().min(1),
-  verifyUrl: z.string().min(1),
+  expiryDate: z.string().min(1).optional(),
+  category: certificationCategorySchema.optional(),
+  credentialId: z.string().min(1).optional(),
+  summary: z.string().min(1).optional(),
+  imageSrc: z.string().min(1).optional(),
+  imageAlt: z.string().min(1).optional(),
+  verifyUrl: z.string().optional(),
   featured: z.boolean(),
+});
+
+export const educationMilestoneSchema = z.object({
+  id: z.string().min(1),
+  branch: milestoneBranchSchema,
+  date: z.string().min(1),
+  title: z.string().min(1),
+  organization: z.string().min(1).optional(),
+  summary: z.string().min(1),
+  highlights: z.array(z.string().min(1)).optional(),
+  status: z.string().min(1).optional(),
 });
 
 export const educationSchema = z.object({
@@ -80,13 +129,18 @@ export const educationSchema = z.object({
       }),
     )
     .min(1),
+  milestones: z.array(educationMilestoneSchema).optional(),
 });
 
 export type Profile = z.infer<typeof profileSchema>;
 export type Project = z.infer<typeof projectSchema>;
 export type Certification = z.infer<typeof certificationSchema>;
+export type CertificationCategory = z.infer<typeof certificationCategorySchema>;
 export type Education = z.infer<typeof educationSchema>;
+export type EducationMilestone = z.infer<typeof educationMilestoneSchema>;
+export type MilestoneBranch = z.infer<typeof milestoneBranchSchema>;
 export type ProjectType = z.infer<typeof projectTypeSchema>;
+export type DiskTone = z.infer<typeof diskToneSchema>;
 
 export function defineContent<T>(schema: z.ZodType<T>, data: unknown): T {
   return schema.parse(data);

@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { profile } from "../../content/profile";
 
 const links = [
-  { href: "/projects", id: "projects", label: "Projects" },
+  { href: "/#projects", id: "projects", label: "Projects" },
   { href: "/#certifications", id: "certifications", label: "Certifications" },
   { href: "/#education", id: "education", label: "Education" },
   { href: "/#contact", id: "contact", label: "Contact" },

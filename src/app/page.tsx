@@ -2,15 +2,17 @@ import { certifications } from "../../content/certifications";
 import { education } from "../../content/education";
 import { profile } from "../../content/profile";
 import { projects } from "../../content/projects";
-import { CopyEmail } from "@/components/copy-email";
+import { ContactUtility } from "@/components/contact-utility";
+import { CredentialManager } from "@/components/credential-manager";
+import { EducationTimeline } from "@/components/education-timeline";
 import { HeroLanding } from "@/components/hero-landing";
-import Link from "next/link";
-import { ProjectList } from "@/components/project-list";
+import { ProjectsArchive } from "@/components/projects-archive";
 
 export default function HomePage() {
   const featuredProjects = projects.filter((project) => project.featured);
-  const featured = certifications.filter((item) => item.featured);
-  const badges = certifications.filter((item) => !item.featured);
+  const contactConfigured = Boolean(
+    process.env.RESEND_API_KEY?.trim() && process.env.CONTACT_TO_EMAIL?.trim(),
+  );
 
   return (
     <main id="main">
@@ -19,112 +21,75 @@ export default function HomePage() {
       <hr className="rule page-wrap" data-motion="rule" />
 
       <section id="projects" className="section page-wrap">
-        <div className="section-head section-head-row">
-          <div>
-            <p className="section-index">02 / Projects</p>
-            <h2>
-              <span className="line-mask">
-                <span className="line">Selected work.</span>
-              </span>
-            </h2>
-          </div>
-          <Link className="btn" href="/projects">
-            All projects →
-          </Link>
+        <div className="section-head">
+          <p className="section-index">02 / PROJECT ARCHIVE</p>
+          <h2>
+            <span className="line-mask">
+              <span className="line">Selected work.</span>
+            </span>
+          </h2>
+          <p className="section-lead">
+            A collection of things I&apos;ve designed, built, explored, and
+            learned from.
+          </p>
         </div>
-        <ProjectList projects={featuredProjects} variant="featured" />
+        <ProjectsArchive projects={projects} />
       </section>
 
       <hr className="rule page-wrap" data-motion="rule" />
 
       <section id="certifications" className="section page-wrap">
         <div className="section-head">
-          <p className="section-index">03 / Certifications</p>
+          <p className="section-index">03 / CREDENTIAL MANAGER</p>
           <h2>
             <span className="line-mask">
               <span className="line">Credentials, courses, and badges.</span>
             </span>
           </h2>
+          <p className="section-lead">
+            A record of the certifications and learning milestones along the
+            way.
+          </p>
         </div>
-        <div className="cert-featured">
-          {featured.map((item) => (
-            <article className="cert-card" key={item.id}>
-              <p className="stamp">{item.date}</p>
-              <h3>{item.name}</h3>
-              <p>{item.issuer}</p>
-              <p className="stamp">Verify Credential ↗ · {item.verifyUrl}</p>
-            </article>
-          ))}
-        </div>
-        <div className="cert-grid" style={{ marginTop: "1rem" }}>
-          {badges.map((item) => (
-            <article className="cert-card" key={item.id}>
-              <p className="stamp">{item.date}</p>
-              <h3>{item.name}</h3>
-              <p>{item.issuer}</p>
-            </article>
-          ))}
-        </div>
+        <CredentialManager certifications={certifications} />
       </section>
 
       <hr className="rule page-wrap" data-motion="rule" />
 
       <section id="education" className="section page-wrap">
         <div className="section-head">
-          <p className="section-index">04 / Education</p>
+          <p className="section-index">04 / SYSTEM HISTORY</p>
           <h2>
             <span className="line-mask">
-              <span className="line">Degree and campus leadership.</span>
+              <span className="line">The commits that shaped my journey.</span>
             </span>
           </h2>
+          <p className="section-lead">
+            Academic milestones, technical growth, and experiences beyond the
+            classroom.
+          </p>
         </div>
-        <div className="edu-grid">
-          <article className="degree-block">
-            <p className="stamp">{education.degree.period}</p>
-            <h3>{education.degree.institution}</h3>
-            <p>{education.degree.program}</p>
-            <ul>
-              {education.degree.modules.map((module, index) => (
-                <li key={`${module}-${index}`}>{module}</li>
-              ))}
-            </ul>
-          </article>
-          <div>
-            <p className="stamp">Clubs & community</p>
-            <div className="project-list">
-              {education.clubs.map((club) => (
-                <article className="club-card" key={`${club.name}-${club.role}`}>
-                  <p className="stamp">{club.period}</p>
-                  <h3>{club.name}</h3>
-                  <p>{club.role}</p>
-                  <p>{club.summary}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
+        <EducationTimeline education={education} />
       </section>
 
       <hr className="rule page-wrap" data-motion="rule" />
 
       <section id="contact" className="section page-wrap">
         <div className="section-head">
-          <p className="section-index">05 / Contact</p>
+          <p className="section-index">05 / ESTABLISH CONNECTION</p>
           <h2>
             <span className="line-mask">
-              <span className="line">Internship availability.</span>
+              <span className="line">Let&apos;s connect.</span>
             </span>
           </h2>
+          <p className="section-lead">
+            Currently exploring opportunities to learn, contribute, and build.
+          </p>
         </div>
-        <div className="contact-panel">
-          <p>{profile.availability}</p>
-          <p>{profile.email}</p>
-          <div className="contact-row">
-            <CopyEmail email={profile.email} />
-            <span className="btn-ghost">GitHub ↗ · {profile.githubUrl}</span>
-            <span className="btn-ghost">LinkedIn ↗ · {profile.linkedinUrl}</span>
-          </div>
-        </div>
+        <ContactUtility
+          profile={profile}
+          contactConfigured={contactConfigured}
+        />
       </section>
 
       <footer className="site-footer">

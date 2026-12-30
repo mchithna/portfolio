@@ -125,7 +125,7 @@ export function PcTower({
       </div>
 
       <div className="tower-readout" role="status" aria-live="polite">
-        <span className="tower-readout-tag">MC-98 CHASSIS</span>
+        <span className="tower-readout-tag">MC-98</span>
         {activeSkill ? (
           <span className="tower-readout-value">
             <strong>{activeSkill.name}</strong> ·{" "}
@@ -133,7 +133,7 @@ export function PcTower({
           </span>
         ) : (
           <span className="tower-readout-muted">
-            Select or hover a sticker to inspect · {stickeredSkills.length} stickers mounted
+            {stickeredSkills.length} stickers · hover or select to inspect
           </span>
         )}
       </div>

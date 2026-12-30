@@ -9,6 +9,7 @@ const links = [
   { href: "/#projects", id: "projects", label: "Projects" },
   { href: "/#certifications", id: "certifications", label: "Certifications" },
   { href: "/#education", id: "education", label: "Education" },
+  { href: "/#skills", id: "skills", label: "Skills" },
   { href: "/#contact", id: "contact", label: "Contact" },
 ];
 
@@ -30,7 +31,14 @@ export function SiteHeader() {
   useEffect(() => {
     if (onProjectsRoute) return;
 
-    const ids = ["home", "projects", "certifications", "education", "contact"];
+    const ids = [
+      "home",
+      "projects",
+      "certifications",
+      "education",
+      "skills",
+      "contact",
+    ];
     const nodes = ids
       .map((id) => document.getElementById(id))
       .filter((node): node is HTMLElement => Boolean(node));

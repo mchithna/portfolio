@@ -8,6 +8,13 @@ export const certificationCategorySchema = z.enum([
   "badge",
 ]);
 export const milestoneBranchSchema = z.enum(["main", "leadership", "technical"]);
+export const skillCategorySchema = z.enum([
+  "cloud",
+  "languages",
+  "frameworks",
+  "tools",
+]);
+export const skillTierSchema = z.enum(["core", "proficient", "familiar"]);
 
 export const profileSchema = z.object({
   name: z.string().min(1),
@@ -132,6 +139,24 @@ export const educationSchema = z.object({
   milestones: z.array(educationMilestoneSchema).optional(),
 });
 
+export const skillStickerSchema = z.object({
+  x: z.number().min(0).max(100),
+  y: z.number().min(0).max(100),
+  scale: z.number().min(0.5).max(1.8).default(1),
+  rotate: z.number().min(-45).max(45).default(0),
+  zIndex: z.number().int().min(1).max(50).optional(),
+});
+
+export const skillSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  category: skillCategorySchema,
+  tier: skillTierSchema,
+  icon: z.string().min(1),
+  iconUrl: z.string().min(1).optional(),
+  sticker: skillStickerSchema.optional(),
+});
+
 export type Profile = z.infer<typeof profileSchema>;
 export type Project = z.infer<typeof projectSchema>;
 export type Certification = z.infer<typeof certificationSchema>;
@@ -141,6 +166,10 @@ export type EducationMilestone = z.infer<typeof educationMilestoneSchema>;
 export type MilestoneBranch = z.infer<typeof milestoneBranchSchema>;
 export type ProjectType = z.infer<typeof projectTypeSchema>;
 export type DiskTone = z.infer<typeof diskToneSchema>;
+export type Skill = z.infer<typeof skillSchema>;
+export type SkillCategory = z.infer<typeof skillCategorySchema>;
+export type SkillTier = z.infer<typeof skillTierSchema>;
+export type SkillSticker = z.infer<typeof skillStickerSchema>;
 
 export function defineContent<T>(schema: z.ZodType<T>, data: unknown): T {
   return schema.parse(data);

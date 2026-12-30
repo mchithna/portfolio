@@ -57,23 +57,7 @@ function InspectorBody({
       <div className="inspector-meta">
         <span>NODE {formatIndex(index)}</span>
         <span aria-hidden="true">·</span>
-        <span
-          className="history-branch-pill"
-          style={{
-            borderColor:
-              milestone.branch === "main"
-                ? "var(--retro-orange)"
-                : milestone.branch === "leadership"
-                  ? "var(--retro-teal)"
-                  : "var(--retro-green)",
-            color:
-              milestone.branch === "main"
-                ? "var(--retro-orange)"
-                : milestone.branch === "leadership"
-                  ? "var(--retro-teal)"
-                  : "var(--retro-green)",
-          }}
-        >
+        <span className="history-branch-pill" data-branch={milestone.branch}>
           {branchMeta[milestone.branch].label}
         </span>
         {milestone.status ? (
@@ -88,16 +72,7 @@ function InspectorBody({
       {milestone.organization ? (
         <p className="inspector-org">{milestone.organization}</p>
       ) : null}
-      <p
-        style={{
-          margin: 0,
-          fontFamily: "var(--font-mono), monospace",
-          fontSize: "0.78rem",
-          color: "var(--retro-light-muted)",
-        }}
-      >
-        {milestone.date}
-      </p>
+      <p className="inspector-date">{milestone.date}</p>
 
       <p className="inspector-summary">{milestone.summary}</p>
 

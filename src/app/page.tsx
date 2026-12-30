@@ -2,11 +2,13 @@ import { certifications } from "../../content/certifications";
 import { education } from "../../content/education";
 import { profile } from "../../content/profile";
 import { projects } from "../../content/projects";
+import { skills } from "../../content/skills";
 import { ContactUtility } from "@/components/contact-utility";
 import { CredentialManager } from "@/components/credential-manager";
 import { EducationTimeline } from "@/components/education-timeline";
 import { HeroLanding } from "@/components/hero-landing";
 import { ProjectsArchive } from "@/components/projects-archive";
+import { SkillsSection } from "@/components/skills-section";
 
 export default function HomePage() {
   const featuredProjects = projects.filter((project) => project.featured);
@@ -74,9 +76,27 @@ export default function HomePage() {
 
       <hr className="rule page-wrap" data-motion="rule" />
 
+      <section id="skills" className="section page-wrap">
+        <div className="section-head">
+          <p className="section-index">05 / TECHNICAL STACK</p>
+          <h2>
+            <span className="line-mask">
+              <span className="line">Tools of the trade.</span>
+            </span>
+          </h2>
+          <p className="section-lead">
+            Core technologies and everyday tools — organized for scanning and
+            mounted on the MC-98 chassis.
+          </p>
+        </div>
+        <SkillsSection skills={skills} />
+      </section>
+
+      <hr className="rule page-wrap" data-motion="rule" />
+
       <section id="contact" className="section page-wrap">
         <div className="section-head">
-          <p className="section-index">05 / ESTABLISH CONNECTION</p>
+          <p className="section-index">06 / ESTABLISH CONNECTION</p>
           <h2>
             <span className="line-mask">
               <span className="line">Let&apos;s connect.</span>

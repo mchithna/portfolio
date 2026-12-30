@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { Project } from "../../content/schema";
+import { isVerifiedUrl } from "@/lib/content-helpers";
+import { MediaPlaceholder } from "./media-placeholder";
 import { SpecimenPlate } from "./specimen-plate";
 
 export function ProjectCard({
@@ -14,20 +16,31 @@ export function ProjectCard({
 }) {
   const [showArch, setShowArch] = useState(false);
   const featured = variant === "featured";
+  const previewSrc = isVerifiedUrl(project.preview.src, { allowRelative: true })
+    ? project.preview.src
+    : null;
   const showPlate =
     project.preview.kind === "architecture" || (featured && showArch);
+  const hasGithub = isVerifiedUrl(project.links.github);
+  const hasLiveDemo = isVerifiedUrl(project.links.liveDemo);
+  const hasCert = isVerifiedUrl(project.certificateUrl);
 
   return (
     <article
       className={featured ? "project-card project-card-featured" : "project-card"}
     >
-      <div className="project-frame" data-motion="project-frame">
-        {showPlate ? (
-          <SpecimenPlate />
-        ) : (
-          <div className="project-frame-placeholder">[TODO] 16:9 screenshot</div>
-        )}
-      </div>
+      {showPlate || previewSrc || project.preview.kind === "screenshot" ? (
+        <div className="project-frame" data-motion="project-frame">
+          {showPlate ? (
+            <SpecimenPlate />
+          ) : previewSrc ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={previewSrc} alt={project.preview.alt} />
+          ) : (
+            <MediaPlaceholder />
+          )}
+        </div>
+      ) : null}
       <div className="project-copy">
         {featured && project.architecture ? (
           <div className="view-toggle" role="group" aria-label="Project view">
@@ -50,7 +63,7 @@ export function ProjectCard({
           </div>
         ) : null}
         <div className="project-meta">
-          <span className="stamp">{project.year}</span>
+          {project.year ? <span className="stamp">{project.year}</span> : null}
           <span className="badge">{project.type}</span>
           {project.event ? (
             <span className="badge">
@@ -95,16 +108,35 @@ export function ProjectCard({
               Case Study →
             </Link>
           ) : null}
-          {project.links.github ? (
-            <span className="btn-ghost">{project.links.github}</span>
+          {hasGithub ? (
+            <a
+              className="btn-ghost"
+              href={project.links.github}
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub ↗
+            </a>
           ) : null}
-          {project.links.liveDemo ? (
-            <span className="btn-ghost">{project.links.liveDemo}</span>
+          {hasLiveDemo ? (
+            <a
+              className="btn-ghost"
+              href={project.links.liveDemo}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Live demo ↗
+            </a>
           ) : null}
-          {project.certificateUrl ? (
-            <span className="btn-ghost">
-              View Cert ↗ · {project.certificateUrl}
-            </span>
+          {hasCert ? (
+            <a
+              className="btn-ghost"
+              href={project.certificateUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              View Cert ↗
+            </a>
           ) : null}
         </div>
       </div>

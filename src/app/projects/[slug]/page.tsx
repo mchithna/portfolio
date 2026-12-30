@@ -1,18 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import FlagshipCaseStudy from "../../../../content/projects/todo-flagship.mdx";
 import { getProject, projects } from "../../../../content/projects";
-import { SpecimenPlate } from "@/components/specimen-plate";
-
-const caseStudies = {
-  "todo-flagship": FlagshipCaseStudy,
-};
+import { MediaPlaceholder } from "@/components/media-placeholder";
+import { isVerifiedUrl } from "@/lib/content-helpers";
 
 export function generateStaticParams() {
-  return projects
-    .filter((project) => project.links.caseStudy)
-    .map((project) => ({ slug: project.slug }));
+  return projects.map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({
@@ -36,9 +30,14 @@ export default async function ProjectPage({
 }) {
   const { slug } = await params;
   const project = getProject(slug);
-  const CaseStudy = caseStudies[slug as keyof typeof caseStudies];
 
-  if (!project || !CaseStudy) notFound();
+  if (!project) notFound();
+
+  const hasGithub = isVerifiedUrl(project.links.github);
+  const hasLiveDemo = isVerifiedUrl(project.links.liveDemo);
+  const previewSrc = isVerifiedUrl(project.preview.src, { allowRelative: true })
+    ? project.preview.src
+    : null;
 
   return (
     <main id="main" className="case-main page-wrap">
@@ -46,11 +45,74 @@ export default async function ProjectPage({
         <Link href="/projects">← Projects</Link>
       </p>
       <h1>{project.title}</h1>
-      <p className="hero-bio">{project.summary}</p>
-      <div className="project-frame" data-motion="project-frame">
-        <SpecimenPlate />
+      <p className="hero-bio">{project.overview ?? project.summary}</p>
+
+      <div className="project-frame case-preview">
+        {previewSrc ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={previewSrc} alt={project.preview.alt} />
+        ) : (
+          <MediaPlaceholder />
+        )}
       </div>
-      <CaseStudy />
+
+      <div className="role-block">
+        <p>
+          <span className="stamp">Role</span>
+          <br />
+          {project.role}
+        </p>
+        <p>
+          <span className="stamp">My contribution</span>
+          <br />
+          {project.contribution}
+        </p>
+      </div>
+
+      {project.features && project.features.length > 0 ? (
+        <section>
+          <h2>Key features</h2>
+          <ul>
+            {project.features.map((feature) => (
+              <li key={feature}>{feature}</li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      <section>
+        <h2>Technology stack</h2>
+        <div className="tag-row">
+          {project.stack.map((item) => (
+            <span className="tag" key={item}>
+              {item}
+            </span>
+          ))}
+        </div>
+      </section>
+
+      <div className="card-links">
+        {hasGithub ? (
+          <a
+            className="btn-ghost"
+            href={project.links.github}
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub ↗
+          </a>
+        ) : null}
+        {hasLiveDemo ? (
+          <a
+            className="btn-ghost"
+            href={project.links.liveDemo}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Live demo ↗
+          </a>
+        ) : null}
+      </div>
     </main>
   );
 }

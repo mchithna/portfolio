@@ -207,14 +207,11 @@ export function ContactUtility({
         <div className="connect-form-body">
           {!contactConfigured ? (
             <p className="connect-config-notice">
-              <strong>Form delivery not yet configured:</strong> set{" "}
-              <code>RESEND_API_KEY</code> and <code>CONTACT_TO_EMAIL</code> in your
-              environment (optional <code>CONTACT_FROM_EMAIL</code>) to enable live
-              sending via <code>/api/contact</code>.
+              The message form is not sending yet.
               {hasEmail ? (
                 <>
                   {" "}
-                  In the meantime, email{" "}
+                  Email{" "}
                   <a href={`mailto:${profile.email}`}>{profile.email}</a> directly.
                 </>
               ) : null}

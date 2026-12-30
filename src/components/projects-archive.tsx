@@ -9,6 +9,7 @@ import {
   isVerifiedUrl,
   toExecutableLabel,
 } from "@/lib/content-helpers";
+import { MediaPlaceholder } from "./media-placeholder";
 import { SpecimenPlate } from "./specimen-plate";
 
 const typeLabels: Record<ProjectType, string> = {
@@ -496,12 +497,15 @@ export function ProjectsArchive({ projects }: { projects: Project[] }) {
 
               <div className="project-dialog-grid">
                 {verifiedShots.length > 0 ||
-                selectedProject.preview.kind === "architecture" ? (
+                selectedProject.preview.kind === "architecture" ||
+                selectedProject.preview.kind === "screenshot" ? (
                   <div className="project-dialog-visual">
                     <p className="project-dialog-label">
                       {verifiedShots.length > 0
                         ? "Visual preview"
-                        : "Architecture plate"}
+                        : selectedProject.preview.kind === "architecture"
+                          ? "Architecture plate"
+                          : "Visual preview"}
                     </p>
                     {verifiedShots.length > 0 ? (
                       verifiedShots.map((shot) => (
@@ -529,8 +533,10 @@ export function ProjectsArchive({ projects }: { projects: Project[] }) {
                           ) : null}
                         </figure>
                       ))
-                    ) : (
+                    ) : selectedProject.preview.kind === "architecture" ? (
                       <SpecimenPlate />
+                    ) : (
+                      <MediaPlaceholder />
                     )}
                   </div>
                 ) : null}

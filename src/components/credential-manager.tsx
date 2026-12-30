@@ -6,6 +6,7 @@ import type {
   CertificationCategory,
 } from "../../content/schema";
 import { isPlaceholder, isVerifiedUrl } from "@/lib/content-helpers";
+import { MediaPlaceholder } from "./media-placeholder";
 
 const categoryMeta: Record<
   CertificationCategory,
@@ -124,8 +125,8 @@ function CredentialDetailBody({
         </div>
       ) : null}
 
-      {hasImage ? (
-        <div className="cred-preview-box">
+      <div className="cred-preview-box">
+        {hasImage ? (
           <button
             type="button"
             className="project-dialog-shot-btn"
@@ -135,8 +136,10 @@ function CredentialDetailBody({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={cert.imageSrc} alt={imageAlt} loading="lazy" />
           </button>
-        </div>
-      ) : null}
+        ) : (
+          <MediaPlaceholder label="Coming soon" />
+        )}
+      </div>
 
       {hasVerify ? (
         <a

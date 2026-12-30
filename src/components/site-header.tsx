@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { profile } from "../../content/profile";
 
 const links = [
@@ -13,20 +13,34 @@ const links = [
   { href: "/#contact", id: "contact", label: "Contact" },
 ];
 
+function subscribeTheme(onStoreChange: () => void) {
+  const observer = new MutationObserver(onStoreChange);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["class"],
+  });
+  return () => observer.disconnect();
+}
+
+function getThemeSnapshot() {
+  return document.documentElement.classList.contains("dark");
+}
+
+function getThemeServerSnapshot() {
+  return false;
+}
+
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [sectionActive, setSectionActive] = useState("home");
-  const [dark, setDark] = useState(false);
+  const dark = useSyncExternalStore(
+    subscribeTheme,
+    getThemeSnapshot,
+    getThemeServerSnapshot,
+  );
   const onProjectsRoute = pathname.startsWith("/projects");
   const active = onProjectsRoute ? "projects" : sectionActive;
-
-  useEffect(() => {
-    const stored = localStorage.getItem("theme");
-    const nextDark = stored === "dark";
-    document.documentElement.classList.toggle("dark", nextDark);
-    setDark(nextDark);
-  }, []);
 
   useEffect(() => {
     if (onProjectsRoute) return;
@@ -61,7 +75,6 @@ export function SiteHeader() {
     const next = !document.documentElement.classList.contains("dark");
     document.documentElement.classList.toggle("dark", next);
     localStorage.setItem("theme", next ? "dark" : "light");
-    setDark(next);
   }
 
   return (

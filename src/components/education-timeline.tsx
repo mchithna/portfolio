@@ -1,12 +1,9 @@
-"use client";
-
-import { useMemo, useState } from "react";
+import Image from "next/image";
 import type {
   Education,
   EducationMilestone,
   MilestoneBranch,
 } from "../../content/schema";
-import { formatIndex } from "@/lib/content-helpers";
 
 const branchMeta: Record<MilestoneBranch, { label: string; legend: string }> = {
   main: { label: "main", legend: "main · Academic" },
@@ -19,7 +16,7 @@ function buildMilestones(education: Education): EducationMilestone[] {
     return education.milestones;
   }
 
-  const derived: EducationMilestone[] = [
+  return [
     {
       id: "degree-main",
       branch: "main",
@@ -28,6 +25,10 @@ function buildMilestones(education: Education): EducationMilestone[] {
       organization: education.degree.institution,
       summary: "Core undergraduate coursework and academic foundation.",
       highlights: education.degree.modules,
+      logoSrc: education.degree.logoSrc,
+      logoAlt: education.degree.logoAlt,
+      logoTone: education.degree.logoTone,
+      logoShape: education.degree.logoShape,
     },
     ...education.clubs.map((club, index) => ({
       id: `club-${index + 1}`,
@@ -36,78 +37,20 @@ function buildMilestones(education: Education): EducationMilestone[] {
       title: club.role,
       organization: club.name,
       summary: club.summary,
+      logoSrc: club.logoSrc,
+      logoAlt: club.logoAlt,
+      logoTone: club.logoTone,
+      logoShape: club.logoShape,
     })),
   ];
-
-  return derived;
-}
-
-function InspectorBody({
-  milestone,
-  index,
-}: {
-  milestone: EducationMilestone;
-  index: number;
-}) {
-  const highlightsLabel =
-    milestone.branch === "main" ? "Relevant modules" : "Highlights & contributions";
-
-  return (
-    <div className="inspector-body">
-      <div className="inspector-meta">
-        <span>NODE {formatIndex(index)}</span>
-        <span aria-hidden="true">·</span>
-        <span className="history-branch-pill" data-branch={milestone.branch}>
-          {branchMeta[milestone.branch].label}
-        </span>
-        {milestone.status ? (
-          <>
-            <span aria-hidden="true">·</span>
-            <span>{milestone.status}</span>
-          </>
-        ) : null}
-      </div>
-
-      <h3 className="inspector-title">{milestone.title}</h3>
-      {milestone.organization ? (
-        <p className="inspector-org">{milestone.organization}</p>
-      ) : null}
-      <p className="inspector-date">{milestone.date}</p>
-
-      <p className="inspector-summary">{milestone.summary}</p>
-
-      {milestone.highlights && milestone.highlights.length > 0 ? (
-        <div>
-          <h4 className="inspector-list-head">{highlightsLabel}</h4>
-          <ul className="inspector-list">
-            {milestone.highlights.map((item, itemIndex) => (
-              <li key={`${milestone.id}-h-${itemIndex}`}>{item}</li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
-    </div>
-  );
 }
 
 export function EducationTimeline({ education }: { education: Education }) {
-  const milestones = useMemo(() => buildMilestones(education), [education]);
-  const [selectedId, setSelectedId] = useState<string>(milestones[0]?.id ?? "");
+  const milestones = buildMilestones(education);
 
-  const presentBranches = useMemo(() => {
-    const set = new Set<MilestoneBranch>();
-    milestones.forEach((m) => set.add(m.branch));
-    return (["main", "leadership", "technical"] as MilestoneBranch[]).filter((b) =>
-      set.has(b),
-    );
-  }, [milestones]);
-
-  const activeIndex = useMemo(() => {
-    const found = milestones.findIndex((m) => m.id === selectedId);
-    return found >= 0 ? found : 0;
-  }, [milestones, selectedId]);
-
-  const activeMilestone = milestones[activeIndex];
+  const presentBranches = (["main", "leadership", "technical"] as MilestoneBranch[]).filter(
+    (branch) => milestones.some((milestone) => milestone.branch === branch),
+  );
 
   return (
     <div className="history-shell">
@@ -127,67 +70,79 @@ export function EducationTimeline({ education }: { education: Education }) {
         </div>
       </div>
 
-      <div className="history-layout">
-        <div className="history-graph-pane">
-          <ol className="history-list" aria-label="Education and leadership timeline">
-            {milestones.map((milestone, index) => {
-              const isSelected = milestone.id === activeMilestone?.id;
-              return (
-                <li
-                  key={milestone.id}
-                  className="history-item"
-                  data-branch={milestone.branch}
-                  data-selected={isSelected ? "true" : "false"}
-                >
-                  <span className="history-rail" aria-hidden="true">
-                    <span className="history-node" />
-                  </span>
+      <div className="history-graph-pane">
+        <ol className="history-list" aria-label="Education and leadership timeline">
+          {milestones.map((milestone) => {
+            const highlightsLabel =
+              milestone.branch === "main"
+                ? "Relevant modules"
+                : "Highlights & contributions";
 
-                  <div className="history-row-wrap">
-                    <button
-                      type="button"
-                      className="history-row-btn"
-                      aria-pressed={isSelected}
-                      onClick={() => setSelectedId(milestone.id)}
-                    >
-                      <span className="history-row-top">
-                        <span>{milestone.date}</span>
-                        <span className="history-branch-pill">
-                          {branchMeta[milestone.branch].label}
-                        </span>
+            return (
+              <li
+                key={milestone.id}
+                className="history-item"
+                data-branch={milestone.branch}
+              >
+                <span className="history-rail" aria-hidden="true">
+                  <span className="history-node" />
+                </span>
+
+                <article className="history-row">
+                  <div className="history-row-main">
+                    <span className="history-row-top">
+                      <span>{milestone.date}</span>
+                      <span
+                        className="history-branch-pill"
+                        data-branch={milestone.branch}
+                      >
+                        {branchMeta[milestone.branch].label}
                       </span>
-                      <span className="history-row-title">{milestone.title}</span>
-                      {milestone.organization ? (
-                        <span className="history-row-org">
-                          {milestone.organization}
+                      {milestone.status ? <span>{milestone.status}</span> : null}
+                    </span>
+                    <div className="history-identity">
+                      {milestone.logoSrc ? (
+                        <span
+                          className="history-logo"
+                          data-tone={milestone.logoTone ?? "dark"}
+                          data-shape={milestone.logoShape ?? "square"}
+                        >
+                          <Image
+                            src={milestone.logoSrc}
+                            alt=""
+                            fill
+                            sizes="48px"
+                            className="history-logo-img"
+                          />
                         </span>
                       ) : null}
-                      <span className="history-row-summary">
-                        {milestone.summary}
-                      </span>
-                    </button>
+                      <div className="history-identity-copy">
+                        <h3 className="history-row-title">{milestone.title}</h3>
+                        {milestone.organization ? (
+                          <p className="history-row-org">{milestone.organization}</p>
+                        ) : null}
+                      </div>
+                    </div>
+                  </div>
 
-                    {isSelected ? (
-                      <div className="history-inline-inspector">
-                        <InspectorBody milestone={milestone} index={index} />
+                  <div className="history-row-detail">
+                    <p className="history-row-summary">{milestone.summary}</p>
+                    {milestone.highlights && milestone.highlights.length > 0 ? (
+                      <div>
+                        <h4 className="history-list-head">{highlightsLabel}</h4>
+                        <ul className="history-highlights">
+                          {milestone.highlights.map((item, itemIndex) => (
+                            <li key={`${milestone.id}-h-${itemIndex}`}>{item}</li>
+                          ))}
+                        </ul>
                       </div>
                     ) : null}
                   </div>
-                </li>
-              );
-            })}
-          </ol>
-        </div>
-
-        <aside
-          className="history-desktop-inspector"
-          aria-label="Selected milestone details"
-          aria-live="polite"
-        >
-          {activeMilestone ? (
-            <InspectorBody milestone={activeMilestone} index={activeIndex} />
-          ) : null}
-        </aside>
+                </article>
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </div>
   );

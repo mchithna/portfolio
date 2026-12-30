@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProject, projects } from "../../../../content/projects";
+import { MediaPlaceholder } from "@/components/media-placeholder";
 import { isVerifiedUrl } from "@/lib/content-helpers";
 
 export function generateStaticParams() {
@@ -34,6 +35,9 @@ export default async function ProjectPage({
 
   const hasGithub = isVerifiedUrl(project.links.github);
   const hasLiveDemo = isVerifiedUrl(project.links.liveDemo);
+  const previewSrc = isVerifiedUrl(project.preview.src, { allowRelative: true })
+    ? project.preview.src
+    : null;
 
   return (
     <main id="main" className="case-main page-wrap">
@@ -42,6 +46,15 @@ export default async function ProjectPage({
       </p>
       <h1>{project.title}</h1>
       <p className="hero-bio">{project.overview ?? project.summary}</p>
+
+      <div className="project-frame case-preview">
+        {previewSrc ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={previewSrc} alt={project.preview.alt} />
+        ) : (
+          <MediaPlaceholder />
+        )}
+      </div>
 
       <div className="role-block">
         <p>

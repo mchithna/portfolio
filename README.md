@@ -1,6 +1,6 @@
 # Minal Chithna · Portfolio
 
-Editorial portfolio built with Next.js. Real project, certification, and education data lives in `/content` as `[TODO]` placeholders until it is replaced.
+Editorial portfolio built with Next.js. Project, certification, education, and profile content lives in `/content`.
 
 ## Develop
 

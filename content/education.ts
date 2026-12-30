@@ -5,6 +5,10 @@ export const education = defineContent(educationSchema, {
     institution: "NSBM Green University",
     program: "Bachelor's Degree in Computer Science",
     period: "2024 – Present",
+    logoSrc: "/logos/education/nsbm.png",
+    logoAlt: "NSBM Green University logo",
+    logoTone: "dark",
+    logoShape: "wide",
   },
   clubs: [
     {
@@ -13,6 +17,9 @@ export const education = defineContent(educationSchema, {
       period: "2026",
       summary:
         "Volunteering in university IEEE Day 2026 with teamwork and community collaboration.",
+      logoSrc: "/logos/education/ieee.jpg",
+      logoAlt: "NSBM IEEE Student Branch logo",
+      logoTone: "light",
     },
     {
       name: "NSBM Artificial Intelligence Association",
@@ -20,6 +27,9 @@ export const education = defineContent(educationSchema, {
       period: "2025 – Present",
       summary:
         "Serving on the Executive Committee of the NSBM Artificial Intelligence Association, supporting campus AI initiatives and community events.",
+      logoSrc: "/logos/education/naia.png",
+      logoAlt: "NSBM Artificial Intelligence Association logo",
+      logoTone: "dark",
     },
     {
       name: "AWS Student Builder Group",
@@ -31,6 +41,19 @@ export const education = defineContent(educationSchema, {
   ],
   milestones: [
     {
+      id: "bsc-computer-science",
+      branch: "main",
+      date: "2024 – Present",
+      title: "Bachelor's Degree in Computer Science",
+      organization: "NSBM Green University",
+      summary: "Pursuing an undergraduate degree in Computer Science.",
+      status: "In progress",
+      logoSrc: "/logos/education/nsbm.png",
+      logoAlt: "NSBM Green University logo",
+      logoTone: "dark",
+      logoShape: "wide",
+    },
+    {
       id: "ieee-day-2026",
       branch: "leadership",
       date: "2026",
@@ -38,6 +61,9 @@ export const education = defineContent(educationSchema, {
       organization: "NSBM IEEE Student Branch",
       summary:
         "Volunteering in university IEEE Day 2026 with teamwork and community collaboration.",
+      logoSrc: "/logos/education/ieee.jpg",
+      logoAlt: "NSBM IEEE Student Branch logo",
+      logoTone: "light",
     },
     {
       id: "ai-association-exec",
@@ -48,6 +74,9 @@ export const education = defineContent(educationSchema, {
       summary:
         "Serving on the Executive Committee of the NSBM Artificial Intelligence Association, supporting campus AI initiatives and community events.",
       status: "Active",
+      logoSrc: "/logos/education/naia.png",
+      logoAlt: "NSBM Artificial Intelligence Association logo",
+      logoTone: "dark",
     },
     {
       id: "aws-sbg-committee",
@@ -60,21 +89,15 @@ export const education = defineContent(educationSchema, {
       status: "Active",
     },
     {
-      id: "bsc-computer-science",
-      branch: "main",
-      date: "2024 – Present",
-      title: "Bachelor's Degree in Computer Science",
-      organization: "NSBM Green University",
-      summary: "Pursuing an undergraduate degree in Computer Science.",
-      status: "In progress",
-    },
-    {
       id: "al-physical-sciences",
       branch: "main",
       date: "2014 – 2022",
       title: "Advanced Level — Physical Sciences",
       organization: "Dharmaraja College, Kandy",
       summary: "Completed secondary education in the Physical Sciences stream.",
+      logoSrc: "/logos/education/dharmaraja.png",
+      logoAlt: "Dharmaraja College crest",
+      logoTone: "dark",
     },
   ],
 });

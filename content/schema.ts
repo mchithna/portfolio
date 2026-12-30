@@ -8,6 +8,8 @@ export const certificationCategorySchema = z.enum([
   "badge",
 ]);
 export const milestoneBranchSchema = z.enum(["main", "leadership", "technical"]);
+export const logoToneSchema = z.enum(["light", "dark"]);
+export const logoShapeSchema = z.enum(["square", "wide"]);
 export const skillCategorySchema = z.enum([
   "languages",
   "frontend",
@@ -117,6 +119,10 @@ export const educationMilestoneSchema = z.object({
   summary: z.string().min(1),
   highlights: z.array(z.string().min(1)).optional(),
   status: z.string().min(1).optional(),
+  logoSrc: z.string().min(1).optional(),
+  logoAlt: z.string().min(1).optional(),
+  logoTone: logoToneSchema.optional(),
+  logoShape: logoShapeSchema.optional(),
 });
 
 export const educationSchema = z.object({
@@ -125,6 +131,10 @@ export const educationSchema = z.object({
     program: z.string().min(1),
     period: z.string().min(1),
     modules: z.array(z.string().min(1)).optional(),
+    logoSrc: z.string().min(1).optional(),
+    logoAlt: z.string().min(1).optional(),
+    logoTone: logoToneSchema.optional(),
+    logoShape: logoShapeSchema.optional(),
   }),
   clubs: z
     .array(
@@ -133,6 +143,10 @@ export const educationSchema = z.object({
         role: z.string().min(1),
         period: z.string().min(1),
         summary: z.string().min(1),
+        logoSrc: z.string().min(1).optional(),
+        logoAlt: z.string().min(1).optional(),
+        logoTone: logoToneSchema.optional(),
+        logoShape: logoShapeSchema.optional(),
       }),
     )
     .min(1),
@@ -164,6 +178,8 @@ export type CertificationCategory = z.infer<typeof certificationCategorySchema>;
 export type Education = z.infer<typeof educationSchema>;
 export type EducationMilestone = z.infer<typeof educationMilestoneSchema>;
 export type MilestoneBranch = z.infer<typeof milestoneBranchSchema>;
+export type LogoTone = z.infer<typeof logoToneSchema>;
+export type LogoShape = z.infer<typeof logoShapeSchema>;
 export type ProjectType = z.infer<typeof projectTypeSchema>;
 export type DiskTone = z.infer<typeof diskToneSchema>;
 export type Skill = z.infer<typeof skillSchema>;

@@ -1,6 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+
+function formatStamp(timezone: string) {
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: timezone,
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).format(new Date());
+}
+
+function subscribeClock(onStoreChange: () => void) {
+  const id = window.setInterval(onStoreChange, 30_000);
+  return () => window.clearInterval(id);
+}
 
 export function LocalTime({
   timezone,
@@ -11,21 +25,11 @@ export function LocalTime({
   location: string;
   utcLabel: string;
 }) {
-  const [stamp, setStamp] = useState("--:--");
-
-  useEffect(() => {
-    const format = () =>
-      new Intl.DateTimeFormat("en-GB", {
-        timeZone: timezone,
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false,
-      }).format(new Date());
-
-    setStamp(format());
-    const id = window.setInterval(() => setStamp(format()), 30_000);
-    return () => window.clearInterval(id);
-  }, [timezone]);
+  const stamp = useSyncExternalStore(
+    subscribeClock,
+    () => formatStamp(timezone),
+    () => "--:--",
+  );
 
   return (
     <span>

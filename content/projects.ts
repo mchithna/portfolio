@@ -8,12 +8,12 @@ export const projects = defineContent(z.array(projectSchema).min(1), [
     type: "solo",
     diskTone: "teal",
     summary:
-      "Serverless image-sanitization and moderation platform that automatically blurs faces and license plates, redacts sensitive text, strips EXIF/GPS metadata, and issues SHA-256 audit receipts.",
+      "Serverless AWS platform that sanitizes images by blurring faces/plates, redacting PII, and stripping EXIF metadata.",
     overview:
-      "Built on an event-driven AWS serverless pipeline, ZeroLeak processes user-uploaded images asynchronously through private S3 buckets, SQS queues, and Lambda workers integrated with Amazon Rekognition, Textract, and Comprehend. It automatically deletes raw originals after sanitization and returns a clean image with an interactive before/after comparison slider and cryptographic verification receipt.",
+      "Processes uploads asynchronously via S3, SQS, Lambda, Rekognition, Textract, and Comprehend, deleting raw originals and returning clean images with SHA-256 receipts.",
     role: "Solo engineer",
     contribution:
-      "Designed and built the entire application end-to-end, including the AWS serverless architecture, Python Lambda API and worker functions, React/Vite/Tailwind CSS frontend, and AWS Amplify deployment.",
+      "Built end-to-end—AWS serverless pipeline, Python Lambdas, React/Tailwind frontend, and Amplify deployment.",
     stack: [
       "TypeScript",
       "React",
@@ -33,10 +33,10 @@ export const projects = defineContent(z.array(projectSchema).min(1), [
     ],
     tags: ["cloud", "serverless", "fullstack"],
     features: [
-      "Social Share mode with bystander face and license plate blurring plus optional VIP selfie whitelist",
-      "Document and screenshot PII text redaction powered by Textract and Comprehend",
-      "Unsafe-content quarantine flow and automatic EXIF/GPS metadata stripping",
-      "Interactive before/after comparison slider and SHA-256 audit receipt generation",
+      "Social Share mode with face/license plate blurring and optional VIP whitelist",
+      "Document/screenshot PII redaction via Textract and Comprehend",
+      "Unsafe-content quarantine and automatic EXIF/GPS stripping",
+      "Before/after comparison slider and SHA-256 audit receipts",
     ],
     preview: {
       kind: "screenshot",
@@ -54,12 +54,12 @@ export const projects = defineContent(z.array(projectSchema).min(1), [
     type: "solo",
     diskTone: "beige",
     summary:
-      "University GPA and academic progress tracker supporting custom degree presets, semester tracking, and degree classification bands.",
+      "University GPA tracker with custom degree presets, semester logs, and degree classification bands.",
     overview:
-      "Semest helps university students organize modules across semesters, calculate cumulative GPA, and track progress toward degree classification thresholds using reusable degree presets backed by Supabase authentication and SQL storage.",
+      "Lets students organize modules by semester and track cumulative GPA against degree thresholds, backed by Supabase Auth and PostgreSQL.",
     role: "Solo engineer",
     contribution:
-      "Designed and built the complete full-stack web application, Supabase authentication and database schema, custom degree preset logic, and Vercel deployment.",
+      "Built the full-stack React/TypeScript app, Supabase schema/auth, degree preset logic, and Vercel deployment.",
     stack: [
       "TypeScript",
       "React",
@@ -74,7 +74,7 @@ export const projects = defineContent(z.array(projectSchema).min(1), [
       "Semester-by-semester module and GPA tracking",
       "Custom university degree presets and credit structures",
       "Automated degree classification band calculations",
-      "User authentication and persistent cloud sync via Supabase",
+      "Cloud sync and authentication via Supabase",
     ],
     preview: {
       kind: "screenshot",
@@ -93,12 +93,12 @@ export const projects = defineContent(z.array(projectSchema).min(1), [
     type: "team",
     diskTone: "slate",
     summary:
-      "Full-stack AI recruitment platform with multi-role dashboards, automated CV and video processing utilities, subscription billing, and containerized cloud deployment.",
+      "Full-stack AI recruitment platform with four role dashboards, CV/video processing, subscription billing, and Cloud Run deployment.",
     overview:
-      "Recruiter-AI streamlines hiring workflows across four role-specific dashboards, combining a C#/.NET backend, Python CV/video processing utilities, and a responsive React frontend packaged with Docker and deployed to Google Cloud Run.",
+      "Combines a C#/.NET backend, Python CV/video utilities, and a responsive React frontend containerized with Docker on Google Cloud Run.",
     role: "Team engineer",
     contribution:
-      "Built the Admin subscription workflow, PayPal Sandbox and credit-card checkout modals with receipt downloads, Org Chart paywall, mobile responsiveness across all four dashboards, notification panel fixes, and chatbot UI refinements.",
+      "Built the Admin subscription workflow, PayPal/card checkout modals with receipts, Org Chart paywall, mobile dashboard responsiveness, and chatbot/notification UI fixes.",
     stack: [
       "C#",
       ".NET",
@@ -113,8 +113,8 @@ export const projects = defineContent(z.array(projectSchema).min(1), [
     tags: ["fullstack", "ai", "cloud"],
     features: [
       "Four responsive role-based recruitment dashboards",
-      "Subscription management with PayPal Sandbox and credit-card checkout plus receipt downloads",
-      "Automated CV and video processing utilities and integrated chatbot UI",
+      "Subscription billing with PayPal Sandbox, card checkout, and receipts",
+      "Automated CV/video processing utilities and chatbot UI",
       "Containerized deployment on Google Cloud Run",
     ],
     preview: {
@@ -134,12 +134,12 @@ export const projects = defineContent(z.array(projectSchema).min(1), [
     type: "solo",
     diskTone: "terracotta",
     summary:
-      "Interactive maze generator and pathfinding algorithm visualizer built in Python and Pygame and compiled to run in the browser via WebAssembly.",
+      "Interactive maze generator and pathfinding visualizer built in Python/Pygame and compiled to WebAssembly.",
     overview:
-      "Developed as a CS50x final project, PathFinder demonstrates how procedural maze generation and classic graph search algorithms explore grid spaces step by step, packaged with Pygbag so users can run the Python visualizer directly in a web browser.",
+      "Built as a CS50x final project, it visualizes procedural maze generation and graph search algorithms step by step directly in the browser via Pygbag.",
     role: "Solo engineer",
     contribution:
-      "Built the entire maze generation engine, pathfinding solvers, interactive Pygame UI, algorithm documentation, and WebAssembly browser build.",
+      "Built the maze generator, pathfinding solvers, Pygame UI, documentation, and WebAssembly build.",
     stack: [
       "Python",
       "Pygame",
@@ -170,18 +170,18 @@ export const projects = defineContent(z.array(projectSchema).min(1), [
     type: "solo",
     diskTone: "slate",
     summary:
-      "Modular TypeScript SDK wrapping 10 NASA open APIs behind a unified, strongly typed client.",
+      "Modular TypeScript SDK wrapping 10 NASA open APIs behind a single typed client.",
     overview:
-      "nasa-sdk provides a clean developer interface for querying multiple NASA datasets—including APOD, Mars Rover Photos, Near-Earth Objects (NEO), DONKI, EONET, EPIC, Solar System Dynamics (SSD), POWER, NASA Media, and TechPort—without repeating HTTP boilerplate or response parsing.",
+      "Eliminates HTTP boilerplate across NASA services—including APOD, Mars Rover, NEO, DONKI, EONET, EPIC, SSD, POWER, Media, and TechPort.",
     role: "Solo engineer",
     contribution:
-      "Architected and implemented the TypeScript client, service modules for all 10 NASA APIs, and local playground runner.",
+      "Designed and implemented the TypeScript client, all 10 API service modules, and the playground script.",
     stack: ["TypeScript", "Node.js", "REST APIs", "SDK Design"],
     tags: ["sdk", "typescript"],
     features: [
-      "Unified TypeScript client covering 10 NASA open data services",
+      "Unified TypeScript client covering 10 NASA open APIs",
       "Modular per-service architecture (APOD, Mars Rover, NEO, DONKI, EONET, EPIC, SSD, POWER, Media, TechPort)",
-      "Strongly typed request parameters and responses with an included playground script",
+      "Strongly typed requests/responses with a local playground runner",
     ],
     preview: {
       kind: "screenshot",
@@ -199,12 +199,12 @@ export const projects = defineContent(z.array(projectSchema).min(1), [
     type: "team",
     diskTone: "teal",
     summary:
-      "Trilingual (English, Sinhala, Tamil) preschool management and child development mobile app with Parent, Teacher, and Admin portals, a Growth Passport, and an AI Teacher Copilot.",
+      "Trilingual (English, Sinhala, Tamil) preschool management mobile app with Parent, Teacher, and Admin portals plus an AI Teacher Copilot.",
     overview:
-      "Built by a 7-member team for Sri Lankan preschools, SmartNest combines Flutter/Dart with Firebase and Google Gemini (Vertex AI) to streamline parent-teacher communication, developmental tracking, and adult-reviewed AI teaching assistance across three languages.",
+      "Built by a 7-member team using Flutter, Firebase, and Gemini (Vertex AI) to support child development tracking and adult-reviewed AI assistance in Sri Lankan preschools.",
     role: "Team engineer",
     contribution:
-      "Built the Gemini AI backend integration (guarded parent coach, observation summaries, usage guardrails, and result persistence), integrated live AI teaching tools and chatbot UI into the Teacher and Parent dashboards, and implemented dark-mode theme management and the user-profile language selector.",
+      "Built the Gemini AI backend with usage guardrails, integrated live AI tools/chatbot into Teacher and Parent dashboards, and implemented dark mode and the language selector.",
     stack: [
       "Dart",
       "Flutter",
@@ -219,10 +219,10 @@ export const projects = defineContent(z.array(projectSchema).min(1), [
     ],
     tags: ["mobile", "ai", "team"],
     features: [
-      "Trilingual support across English, Sinhala, and Tamil with in-app language switching",
+      "Trilingual support (English, Sinhala, Tamil) with in-app switching",
       "Dedicated Parent, Teacher, and Administration portals",
       "Child Development and Growth Passport tracking",
-      "Adult-reviewed Gemini AI Teacher Copilot and guarded Parent Coach with usage guardrails",
+      "Adult-reviewed Gemini AI Teacher Copilot and Parent Coach",
     ],
     preview: {
       kind: "screenshot",
@@ -240,12 +240,12 @@ export const projects = defineContent(z.array(projectSchema).min(1), [
     type: "team",
     diskTone: "beige",
     summary:
-      "Full-stack operations management platform built with .NET Clean Architecture, role-based identity and access policies, allocation services, and filterable audit logging.",
+      "Full-stack operations management platform with .NET Clean Architecture, role-based access, and audit logging.",
     overview:
-      "Shakya Platform is a full-stack enterprise web application pairing a Clean Architecture C#/.NET backend and SQL database with a React and TypeScript frontend, complete with automated database seeding, unit testing, and GitHub Actions CI workflows.",
+      "Pairs a C#/.NET Clean Architecture backend and SQL database with a React/TypeScript frontend, automated seeding, unit tests, and GitHub Actions CI.",
     role: "Team engineer",
     contribution:
-      "Built the core backend foundation (contracts, EF Core migrations, database seeding, authentication/authorization lifecycle, site access policies, account recovery and email services, allocation command services, and paginated/filtered audit logs API) and configured the GitHub Actions CI pipeline.",
+      "Built the .NET backend foundation (auth, site policies, EF Core migrations, allocation services, filtered audit logs API) and CI workflow.",
     stack: [
       "C#",
       ".NET",
@@ -261,9 +261,9 @@ export const projects = defineContent(z.array(projectSchema).min(1), [
     tags: ["fullstack", "dotnet", "team"],
     features: [
       "Role-based authentication, account recovery, and site access policies",
-      "Resource allocation command services with API conflict handling",
+      "Resource allocation command services with conflict handling",
       "Paginated and filterable audit logs API",
-      "Automated database seeding and GitHub Actions CI workflow",
+      "Automated database seeding and GitHub Actions CI",
     ],
     preview: {
       kind: "screenshot",
@@ -281,12 +281,12 @@ export const projects = defineContent(z.array(projectSchema).min(1), [
     type: "hackathon",
     diskTone: "terracotta",
     summary:
-      "Multilingual child health and wellness web app for tracking growth, vaccinations, nutrition, appointments, health reports, and AI-assisted care guidance.",
+      "Multilingual child health web app for tracking growth, vaccinations, nutrition, appointments, and AI care guidance.",
     overview:
-      "Suwadaru gives parents a centralized digital companion for monitoring early childhood health, combining validated WHO growth standards and a deterministic immunization schedule engine with an AI nutrition assistant and appointment management.",
+      "Combines validated WHO growth curves and a deterministic EPI immunization engine with an AI nutrition assistant and appointment manager.",
     role: "Hackathon engineer",
     contribution:
-      "Scaffolded the frontend and shared contracts, built the health database and backend services, implemented the deterministic EPI vaccination schedule engine and validated WHO growth reference services, and integrated the AI nutrition assistant and appointments flow.",
+      "Scaffolded the frontend, built the health database/services, implemented the EPI schedule and WHO growth engines, and integrated the AI nutrition assistant.",
     stack: [
       "TypeScript",
       "React",
@@ -302,8 +302,8 @@ export const projects = defineContent(z.array(projectSchema).min(1), [
     features: [
       "Validated WHO child growth tracking and reference curves",
       "Deterministic EPI vaccination schedule engine",
-      "AI-assisted nutrition guidance and health report management",
-      "Multilingual interface and appointment tracking",
+      "AI-assisted nutrition guidance and health report tracking",
+      "Multilingual interface and appointment management",
     ],
     preview: {
       kind: "screenshot",
@@ -322,12 +322,12 @@ export const projects = defineContent(z.array(projectSchema).min(1), [
     type: "hackathon",
     diskTone: "slate",
     summary:
-      "Emergency response and disaster-coordination platform connecting victims, volunteers, and dispatchers with missing-person reporting and live triage dashboards.",
+      "Disaster-coordination platform linking victims, volunteers, and dispatchers with missing-person reports and live triage dashboards.",
     overview:
-      "CrisisCopilot coordinates real-time emergency workflows by giving victims a rapid reporting interface, volunteers structured response flows, and dispatchers a live map-driven triage dashboard with SLA tracking and dispatch logging.",
+      "Streamlines emergency response with fast victim reporting, volunteer workflows, and a live map-based dispatcher dashboard with SLA tracking.",
     role: "Hackathon engineer",
     contribution:
-      "Built the dashboard MapView and SLATimer components, authentication and role-management/volunteer flows, dispatch logging, real-time update handling, and API routing fixes.",
+      "Built the MapView and SLATimer dashboard components, auth/role and volunteer flows, dispatch logging, and API routing fixes.",
     stack: [
       "TypeScript",
       "JavaScript",
@@ -361,12 +361,12 @@ export const projects = defineContent(z.array(projectSchema).min(1), [
     type: "team",
     diskTone: "teal",
     summary:
-      "Interactive space-exploration web platform featuring playable missions, explorer journals, achievements, and an integrated Nova AI assistant.",
+      "Interactive space-exploration web app with playable NASA missions, explorer journals, achievements, and an AI guide.",
     overview:
-      "Built for NASA Space Apps, Nova Explorer turns real NASA mission concepts (including an interactive InSight mission chapter) into guided browser simulations with progress persistence, achievements, E2E Playwright coverage, and an edge-hosted AI guide.",
+      "Turns NASA missions (including an InSight chapter) into browser simulations with Supabase progress tracking, Playwright E2E tests, and an edge-hosted Nova AI chat.",
     role: "Team engineer",
     contribution:
-      "Built the mission registry, shared contracts, UI design tokens, Supabase client and authentication configuration, Vercel Edge Function bundling fix for the Nova AI chat endpoint, and the interactive InSight mission chapter and simulations.",
+      "Built the mission registry, shared contracts, UI tokens, Supabase auth setup, Edge Function chat fix, and the InSight mission chapter.",
     stack: [
       "TypeScript",
       "React",
@@ -378,10 +378,10 @@ export const projects = defineContent(z.array(projectSchema).min(1), [
     ],
     tags: ["team", "ai", "fullstack"],
     features: [
-      "Playable space mission chapters with interactive simulations (including InSight)",
-      "Explorer journal and achievement tracking backed by Supabase",
+      "Playable mission chapters with interactive simulations (including InSight)",
+      "Explorer journal and achievements backed by Supabase",
       "Edge-hosted Nova AI chat assistant",
-      "End-to-end test suite with Playwright",
+      "End-to-end Playwright test suite",
     ],
     preview: {
       kind: "screenshot",
@@ -400,18 +400,18 @@ export const projects = defineContent(z.array(projectSchema).min(1), [
     type: "team",
     diskTone: "beige",
     summary:
-      "Multi-role service booking web application featuring dedicated user, service-provider, and admin dashboards.",
+      "Multi-role service booking web app with separate customer, service-provider, and admin dashboards.",
     overview:
-      "FixIt connects customers with local service providers through a Spring Boot web application supporting categorized service listings, booking workflows, and administrative oversight across separate role-based dashboards.",
+      "Connects customers with local service providers through categorized listings, booking workflows, and role-based administration in Spring Boot.",
     role: "Team engineer",
     contribution:
-      "Built the AdminController, Admin and Service Provider dashboards, service catalog and ServiceCategory entities, registration DTOs, and project documentation.",
+      "Built the AdminController, Admin and Provider dashboards, service catalog/category entities, registration DTOs, and documentation.",
     stack: ["Java", "Spring Boot", "Maven", "JavaScript", "HTML", "CSS"],
     tags: ["team", "fullstack"],
     features: [
-      "Separate dashboards for customers, service providers, and administrators",
+      "Separate dashboards for customers, service providers, and admins",
       "Categorized service catalog and booking management",
-      "Role-based registration and administrative controls",
+      "Role-based registration and admin controls",
     ],
     preview: {
       kind: "screenshot",

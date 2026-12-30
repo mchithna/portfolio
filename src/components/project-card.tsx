@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { Project } from "../../content/schema";
 import { isVerifiedUrl } from "@/lib/content-helpers";
+import { MediaPlaceholder } from "./media-placeholder";
 import { SpecimenPlate } from "./specimen-plate";
 
 export function ProjectCard({
@@ -28,13 +29,15 @@ export function ProjectCard({
     <article
       className={featured ? "project-card project-card-featured" : "project-card"}
     >
-      {showPlate || previewSrc ? (
+      {showPlate || previewSrc || project.preview.kind === "screenshot" ? (
         <div className="project-frame" data-motion="project-frame">
           {showPlate ? (
             <SpecimenPlate />
-          ) : (
+          ) : previewSrc ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={previewSrc!} alt={project.preview.alt} />
+            <img src={previewSrc} alt={project.preview.alt} />
+          ) : (
+            <MediaPlaceholder />
           )}
         </div>
       ) : null}

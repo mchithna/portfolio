@@ -51,10 +51,15 @@ export function ProjectsArchive({ projects }: { projects: Project[] }) {
   const [filter, setFilter] = useState<"all" | ProjectType>("all");
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
   const [lightboxImage, setLightboxImage] = useState<{ src: string; alt: string } | null>(null);
+  const [visibleStart, setVisibleStart] = useState(0);
+  const [visibleCount, setVisibleCount] = useState(3);
+
+  const trackRef = useRef<HTMLUListElement>(null);
+  const scrollRafRef = useRef<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const triggerMapRef = useRef<Map<string, HTMLButtonElement | null>>(new Map());
-  const lastTriggerSlugRef = useRef<string | null>(null);
+  const lastTriggerKeyRef = useRef<string | null>(null);
   const dialogTitleId = useId();
 
   const availableTypes = useMemo(() => {
@@ -73,10 +78,58 @@ export function ProjectsArchive({ projects }: { projects: Project[] }) {
     [filter, projects],
   );
 
+  const spineProjects = useMemo(
+    () => visibleProjects.slice(3),
+    [visibleProjects],
+  );
+
   const selectedProject = useMemo(
     () => projects.find((project) => project.slug === selectedSlug) ?? null,
     [projects, selectedSlug],
   );
+
+  function syncCarouselWindow() {
+    const track = trackRef.current;
+    if (!track) return;
+    const firstSlide = track.firstElementChild as HTMLElement | null;
+    if (!firstSlide) return;
+
+    const styles = window.getComputedStyle(track);
+    const gap = Number.parseFloat(styles.columnGap || styles.gap || "0") || 0;
+    const slideWidth = firstSlide.getBoundingClientRect().width;
+    const step = slideWidth + gap;
+    if (step <= 0) return;
+
+    const count = Math.max(
+      1,
+      Math.min(3, Math.round((track.clientWidth + gap) / step)),
+    );
+    const maxStart = Math.max(0, visibleProjects.length - count);
+    const nextStart = Math.max(
+      0,
+      Math.min(maxStart, Math.round(track.scrollLeft / step)),
+    );
+
+    setVisibleCount(count);
+    setVisibleStart(nextStart);
+  }
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const observer = new ResizeObserver(() => {
+      syncCarouselWindow();
+    });
+    observer.observe(track);
+    return () => {
+      observer.disconnect();
+      if (scrollRafRef.current !== null) {
+        window.cancelAnimationFrame(scrollRafRef.current);
+      }
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visibleProjects.length]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -104,18 +157,53 @@ export function ProjectsArchive({ projects }: { projects: Project[] }) {
     return () => window.removeEventListener("keydown", onKeyDown, true);
   }, [lightboxImage]);
 
-  function openProject(slug: string) {
-    lastTriggerSlugRef.current = slug;
+  function handleFilterChange(nextFilter: "all" | ProjectType) {
+    setFilter(nextFilter);
+    setVisibleStart(0);
+    trackRef.current?.scrollTo({ left: 0, behavior: "auto" });
+  }
+
+  function handleTrackScroll() {
+    if (scrollRafRef.current !== null) {
+      window.cancelAnimationFrame(scrollRafRef.current);
+    }
+    scrollRafRef.current = window.requestAnimationFrame(() => {
+      scrollRafRef.current = null;
+      syncCarouselWindow();
+    });
+  }
+
+  function scrollBySlide(direction: -1 | 1) {
+    const track = trackRef.current;
+    if (!track) return;
+    const firstSlide = track.firstElementChild as HTMLElement | null;
+    if (!firstSlide) return;
+
+    const styles = window.getComputedStyle(track);
+    const gap = Number.parseFloat(styles.columnGap || styles.gap || "0") || 0;
+    const step = firstSlide.getBoundingClientRect().width + gap;
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    track.scrollBy({
+      left: direction * step,
+      behavior: prefersReduced ? "auto" : "smooth",
+    });
+  }
+
+  function openProject(slug: string, triggerKey: string) {
+    lastTriggerKeyRef.current = triggerKey;
     setSelectedSlug(slug);
   }
 
   function handleDialogClose() {
     setLightboxImage(null);
     setSelectedSlug(null);
-    const returnSlug = lastTriggerSlugRef.current;
-    if (returnSlug) {
+    const returnKey = lastTriggerKeyRef.current;
+    if (returnKey) {
       window.requestAnimationFrame(() => {
-        triggerMapRef.current.get(returnSlug)?.focus();
+        triggerMapRef.current.get(returnKey)?.focus();
       });
     }
   }
@@ -148,74 +236,118 @@ export function ProjectsArchive({ projects }: { projects: Project[] }) {
       ? selectedProject.challenges
       : selectedProject?.architecture?.tradeoffs ?? [];
 
-  const objectCountLabel = `${String(visibleProjects.length).padStart(2, "0")} ${
-    visibleProjects.length === 1 ? "OBJECT" : "OBJECTS"
-  } FOUND`;
+  const total = visibleProjects.length;
+  const clampedStart = Math.min(visibleStart, Math.max(0, total - 1));
+  const clampedEnd = Math.min(total, clampedStart + visibleCount);
+  const canPrev = total > visibleCount && clampedStart > 0;
+  const canNext = total > visibleCount && clampedEnd < total;
+
+  const rangeLabel =
+    total === 0
+      ? "00 OF 00"
+      : `${String(clampedStart + 1).padStart(2, "0")}–${String(clampedEnd).padStart(2, "0")} OF ${String(total).padStart(2, "0")}`;
 
   return (
     <div className="archive-shell">
-      <div className="section-meta-strip">
-        <div className="section-meta-group">
-          <span role="status" aria-live="polite">
-            {objectCountLabel}
+      <div className="archive-toolbar">
+        {availableTypes.length > 1 ? (
+          <div
+            className="archive-filter-group"
+            role="group"
+            aria-label="Filter project archive by category"
+          >
+            <button
+              type="button"
+              className="os-filter-pill"
+              aria-pressed={filter === "all"}
+              onClick={() => handleFilterChange("all")}
+            >
+              All <span className="os-filter-count">({projects.length})</span>
+            </button>
+            {availableTypes.map((type) => {
+              const count = projects.filter((p) => p.type === type).length;
+              return (
+                <button
+                  key={type}
+                  type="button"
+                  className="os-filter-pill"
+                  aria-pressed={filter === type}
+                  onClick={() => handleFilterChange(type)}
+                >
+                  {typeLabels[type]}{" "}
+                  <span className="os-filter-count">({count})</span>
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          <div />
+        )}
+
+        <div className="archive-controls">
+          <span className="archive-counter" role="status" aria-live="polite">
+            {rangeLabel}
           </span>
-          <span aria-hidden="true">·</span>
-          <span>VIEW: 3.5&Prime; FLOPPY ARCHIVE</span>
+          <div className="archive-nav-btns" role="group" aria-label="Carousel navigation">
+            <button
+              type="button"
+              className="archive-nav-btn"
+              disabled={!canPrev}
+              onClick={() => scrollBySlide(-1)}
+              aria-label="Previous project disk"
+            >
+              ← Prev
+            </button>
+            <button
+              type="button"
+              className="archive-nav-btn"
+              disabled={!canNext}
+              onClick={() => scrollBySlide(1)}
+              aria-label="Next project disk"
+            >
+              Next →
+            </button>
+          </div>
+          <span className="archive-sep" aria-hidden="true">
+            ·
+          </span>
+          <Link className="section-meta-link archive-index-link" href="/projects">
+            All projects index →
+          </Link>
         </div>
-        <Link className="section-meta-link" href="/projects">
-          All projects index →
-        </Link>
       </div>
 
-      {availableTypes.length > 1 ? (
-        <div className="os-filter-row" role="group" aria-label="Filter project archive by category">
-          <button
-            type="button"
-            className="os-filter-pill"
-            aria-pressed={filter === "all"}
-            onClick={() => setFilter("all")}
-          >
-            All <span className="os-filter-count">({projects.length})</span>
-          </button>
-          {availableTypes.map((type) => {
-            const count = projects.filter((p) => p.type === type).length;
-            return (
-              <button
-                key={type}
-                type="button"
-                className="os-filter-pill"
-                aria-pressed={filter === type}
-                onClick={() => setFilter(type)}
-              >
-                {typeLabels[type]} <span className="os-filter-count">({count})</span>
-              </button>
-            );
-          })}
-        </div>
-      ) : null}
-
-      <ul className="disk-grid" aria-label="Project archive">
+      <ul
+        ref={trackRef}
+        className="disk-carousel"
+        aria-label="Project archive carousel"
+        onScroll={handleTrackScroll}
+      >
         {visibleProjects.map((project, index) => {
           const tone = project.diskTone ?? defaultToneByType[project.type];
           const categoryLabel = project.category ?? typeLabels[project.type];
-          const metaRight =
+          const yearClean = !isPlaceholder(project.year) ? project.year : null;
+          const statusClean =
             project.status && !isPlaceholder(project.status)
               ? project.status
-              : !isPlaceholder(project.year)
-                ? project.year
-                : typeLabels[project.type];
+              : null;
+          const footerMeta =
+            yearClean && statusClean
+              ? `${yearClean} · ${statusClean}`
+              : statusClean ?? yearClean ?? `DISK ${formatIndex(index)}`;
+          const triggerKey = `disk:${project.slug}`;
 
           return (
-            <li key={project.slug} className="disk-item">
+            <li key={project.slug} className="disk-slide">
               <button
                 ref={(node) => {
-                  triggerMapRef.current.set(project.slug, node);
+                  triggerMapRef.current.set(triggerKey, node);
                 }}
                 type="button"
                 className="floppy-disk"
                 data-tone={tone}
                 aria-label={`Open project: ${project.title}`}
-                onClick={() => openProject(project.slug)}
+                onClick={() => openProject(project.slug, triggerKey)}
               >
                 <span className="floppy-shutter-well" aria-hidden="true">
                   <span className="floppy-shutter">
@@ -241,7 +373,7 @@ export function ProjectsArchive({ projects }: { projects: Project[] }) {
                   <span className="floppy-stack">{project.stack.join(" · ")}</span>
 
                   <span className="floppy-footer">
-                    <span>{metaRight}</span>
+                    <span>{footerMeta}</span>
                     <span className="floppy-cta">Inspect disk ↗</span>
                   </span>
                 </span>
@@ -252,6 +384,59 @@ export function ProjectsArchive({ projects }: { projects: Project[] }) {
           );
         })}
       </ul>
+
+      {spineProjects.length > 0 ? (
+        <div className="disk-spine-tray">
+          <div className="disk-spine-tray-head">
+            <span>MORE IN ARCHIVE</span>
+            <span>{String(spineProjects.length).padStart(2, "0")} ADDITIONAL DISKS</span>
+          </div>
+          <ul className="disk-spine-list" aria-label="Additional projects in archive">
+            {spineProjects.map((project, offset) => {
+              const realIndex = offset + 3;
+              const tone = project.diskTone ?? defaultToneByType[project.type];
+              const categoryLabel = project.category ?? typeLabels[project.type];
+              const inTray =
+                realIndex >= clampedStart && realIndex < clampedEnd;
+              const triggerKey = `spine:${project.slug}`;
+
+              return (
+                <li key={project.slug} className="disk-spine-item">
+                  <button
+                    ref={(node) => {
+                      triggerMapRef.current.set(triggerKey, node);
+                    }}
+                    type="button"
+                    className="disk-spine-btn"
+                    data-tone={tone}
+                    data-in-tray={inTray ? "true" : "false"}
+                    aria-label={`Open project: ${project.title}`}
+                    onClick={() => openProject(project.slug, triggerKey)}
+                  >
+                    <span className="disk-spine-index">
+                      {formatIndex(realIndex)}
+                    </span>
+                    <span className="disk-spine-main">
+                      <span className="disk-spine-title">{project.title}</span>
+                      <span className="disk-spine-summary">{project.summary}</span>
+                    </span>
+                    <span className="disk-spine-stack">
+                      {project.stack.join(" · ")}
+                    </span>
+                    <span className="disk-spine-cat">{categoryLabel}</span>
+                    <span className="disk-spine-action">
+                      {inTray ? (
+                        <span className="disk-spine-intray">● In tray</span>
+                      ) : null}
+                      <span className="disk-spine-inspect">Inspect ↗</span>
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ) : null}
 
       <dialog
         ref={dialogRef}

@@ -30,10 +30,7 @@ export default function HomePage() {
               <span className="line">Selected work.</span>
             </span>
           </h2>
-          <p className="section-lead">
-            A collection of things I&apos;ve designed, built, explored, and
-            learned from.
-          </p>
+          <p className="section-lead">Featured projects I&apos;ve built.</p>
         </div>
         <ProjectsArchive projects={projects} />
       </section>
@@ -84,10 +81,6 @@ export default function HomePage() {
               <span className="line">Tools of the trade.</span>
             </span>
           </h2>
-          <p className="section-lead">
-            Core technologies and everyday tools — organized for scanning and
-            mounted on the MC-98 chassis.
-          </p>
         </div>
         <SkillsSection skills={skills} />
       </section>

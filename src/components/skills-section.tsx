@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { Skill, SkillCategory } from "../../content/schema";
+import type { Skill, SkillCategory, SkillTier } from "../../content/schema";
 import { PcTower } from "./pc-tower";
 import { SkillIcon } from "./skill-icons";
 
@@ -13,37 +13,45 @@ const categoryOrder: SkillCategory[] = [
 ];
 
 const categoryLabels: Record<SkillCategory, string> = {
+  cloud: "Cloud",
+  languages: "Languages",
+  frameworks: "Frameworks",
+  tools: "Tools",
+};
+
+const categoryFullNames: Record<SkillCategory, string> = {
   cloud: "Cloud & DevOps",
   languages: "Languages",
   frameworks: "Frameworks",
   tools: "Tools & Systems",
 };
 
+const tierLabels: Record<SkillTier, string> = {
+  core: "Core",
+  proficient: "Proficient",
+  familiar: "Familiar",
+};
+
 export function SkillsSection({ skills }: { skills: Skill[] }) {
-  const [filter, setFilter] = useState<"all" | SkillCategory>("all");
   const [lockedId, setLockedId] = useState<string | null>(null);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
   const activeId = hoveredId ?? lockedId;
-
-  const presentCategories = useMemo(
-    () =>
-      categoryOrder.filter((cat) =>
-        skills.some((skill) => skill.category === cat),
-      ),
-    [skills],
+  const activeSkill = useMemo(
+    () => skills.find((skill) => skill.id === activeId) ?? null,
+    [activeId, skills],
   );
 
-  const visibleGroups = useMemo(() => {
-    const categoriesToShow =
-      filter === "all" ? presentCategories : [filter];
-    return categoriesToShow
-      .map((category) => ({
-        category,
-        items: skills.filter((skill) => skill.category === category),
-      }))
-      .filter((group) => group.items.length > 0);
-  }, [filter, presentCategories, skills]);
+  const groups = useMemo(
+    () =>
+      categoryOrder
+        .map((category) => ({
+          category,
+          items: skills.filter((skill) => skill.category === category),
+        }))
+        .filter((group) => group.items.length > 0),
+    [skills],
+  );
 
   function handleSelect(id: string) {
     setLockedId((current) => (current === id ? null : id));
@@ -57,54 +65,21 @@ export function SkillsSection({ skills }: { skills: Skill[] }) {
             <i className="os-led os-led-teal" aria-hidden="true" />
             <span>STACK.CFG</span>
           </div>
-          <span>{skills.length} SKILLS · CORE = LARGE STICKER</span>
         </div>
 
-        {presentCategories.length > 1 ? (
-          <div
-            className="skills-filters"
-            role="group"
-            aria-label="Filter skills by category"
-          >
-            <button
-              type="button"
-              className="cred-filter-btn"
-              aria-pressed={filter === "all"}
-              onClick={() => setFilter("all")}
-            >
-              All <span className="os-filter-count">({skills.length})</span>
-            </button>
-            {presentCategories.map((category) => {
-              const count = skills.filter((s) => s.category === category).length;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  className="cred-filter-btn"
-                  aria-pressed={filter === category}
-                  onClick={() => setFilter(category)}
-                >
-                  {categoryLabels[category]}{" "}
-                  <span className="os-filter-count">({count})</span>
-                </button>
-              );
-            })}
-          </div>
-        ) : null}
-
-        <div className="skills-groups">
-          {visibleGroups.map(({ category, items }) => (
-            <div key={category} className="skills-group">
-              <h3 className="skills-group-title">{categoryLabels[category]}</h3>
-              <ul className="skills-chip-list">
+        <div className="skills-rows">
+          {groups.map(({ category, items }) => (
+            <div key={category} className="skills-row">
+              <h3 className="skills-row-label">{categoryLabels[category]}</h3>
+              <ul className="skills-inline-list">
                 {items.map((skill) => {
                   const isActive = activeId === skill.id;
                   const isLocked = lockedId === skill.id;
                   return (
-                    <li key={skill.id}>
+                    <li key={skill.id} className="skills-inline-item">
                       <button
                         type="button"
-                        className="skill-chip"
+                        className="skill-token"
                         data-tier={skill.tier}
                         data-active={isActive ? "true" : "false"}
                         aria-pressed={isLocked}
@@ -114,13 +89,10 @@ export function SkillsSection({ skills }: { skills: Skill[] }) {
                         onFocus={() => setHoveredId(skill.id)}
                         onBlur={() => setHoveredId(null)}
                       >
-                        <span className="skill-chip-icon" aria-hidden="true">
+                        <span className="skill-token-icon" aria-hidden="true">
                           <SkillIcon icon={skill.icon} variant="badge" />
                         </span>
-                        <span className="skill-chip-name">{skill.name}</span>
-                        {skill.tier === "core" ? (
-                          <span className="skill-core-tag">Core</span>
-                        ) : null}
+                        <span className="skill-token-name">{skill.name}</span>
                       </button>
                     </li>
                   );
@@ -130,15 +102,34 @@ export function SkillsSection({ skills }: { skills: Skill[] }) {
           ))}
         </div>
 
-        <div className="skills-footer">
-          <span>SELECT A SKILL OR STICKER TO HIGHLIGHT</span>
+        <div className="skills-inspector" role="status" aria-live="polite">
+          {activeSkill ? (
+            <span className="skills-inspector-detail">
+              <strong className="skills-inspector-name">
+                {activeSkill.name}
+              </strong>
+              <span aria-hidden="true">·</span>
+              <span>{categoryFullNames[activeSkill.category]}</span>
+              <span aria-hidden="true">·</span>
+              <span
+                className="skills-inspector-tier"
+                data-tier={activeSkill.tier}
+              >
+                {tierLabels[activeSkill.tier]}
+              </span>
+            </span>
+          ) : (
+            <span className="skills-inspector-idle">
+              {skills.length} skills · select or hover for details
+            </span>
+          )}
           {lockedId ? (
             <button
               type="button"
               className="skills-clear-btn"
               onClick={() => setLockedId(null)}
             >
-              Clear selection
+              Clear
             </button>
           ) : null}
         </div>

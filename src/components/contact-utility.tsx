@@ -140,13 +140,6 @@ export function ContactUtility({
           </p>
 
           <h3 className="connect-headline">{profile.status}</h3>
-          <p className="connect-copy">{profile.availability}</p>
-
-          <div className="connect-meta-row">
-            <span>{profile.location}</span>
-            <span aria-hidden="true">·</span>
-            <span>{profile.utcLabel}</span>
-          </div>
 
           <div className="connect-links">
             <p className="connect-links-title">Direct channels</p>

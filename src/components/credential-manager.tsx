@@ -306,15 +306,6 @@ export function CredentialManager({
         </aside>
       </div>
 
-      <div className="cred-footer">
-        <span role="status" aria-live="polite">
-          {filter === "all"
-            ? `${certifications.length} ITEMS REGISTERED`
-            : `SHOWING ${visible.length} OF ${certifications.length} ITEMS`}
-        </span>
-        <span>SELECT AN ENTRY TO INSPECT</span>
-      </div>
-
       {lightboxImage ? (
         <div
           className="lightbox-backdrop"

@@ -124,19 +124,11 @@ export function PcTower({
         </div>
       </div>
 
-      <div className="tower-readout" role="status" aria-live="polite">
-        <span className="tower-readout-tag">MC-98</span>
-        {activeSkill ? (
-          <span className="tower-readout-value">
-            <strong>{activeSkill.name}</strong> ·{" "}
-            {categoryNames[activeSkill.category]} · {tierNames[activeSkill.tier]}
-          </span>
-        ) : (
-          <span className="tower-readout-muted">
-            {stickeredSkills.length} stickers · hover or select to inspect
-          </span>
-        )}
-      </div>
+      <span className="sr-only" role="status" aria-live="polite">
+        {activeSkill
+          ? `${activeSkill.name}, ${categoryNames[activeSkill.category]}, ${tierNames[activeSkill.tier]}`
+          : ""}
+      </span>
 
       <figcaption className="sr-only">
         Interactive retro MC-98 computer tower decorated with technology

@@ -106,6 +106,9 @@ export const certificationSchema = z.object({
   summary: z.string().min(1).optional(),
   imageSrc: z.string().min(1).optional(),
   imageAlt: z.string().min(1).optional(),
+  logoSrc: z.string().min(1).optional(),
+  logoAlt: z.string().min(1).optional(),
+  logoTone: logoToneSchema.optional(),
   verifyUrl: z.string().optional(),
   featured: z.boolean(),
 });

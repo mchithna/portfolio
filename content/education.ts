@@ -37,6 +37,9 @@ export const education = defineContent(educationSchema, {
       period: "2025 – Present",
       summary:
         "Active committee member at NSBM Green University, contributing to cloud-focused student workshops and community programs.",
+      logoSrc: "/logos/education/aws-sbg.png",
+      logoAlt: "AWS Student Builder Group logo",
+      logoTone: "dark",
     },
   ],
   milestones: [
@@ -87,6 +90,9 @@ export const education = defineContent(educationSchema, {
       summary:
         "Active committee member at NSBM Green University, contributing to cloud-focused student workshops and community programs.",
       status: "Active",
+      logoSrc: "/logos/education/aws-sbg.png",
+      logoAlt: "AWS Student Builder Group logo",
+      logoTone: "dark",
     },
     {
       id: "al-physical-sciences",

@@ -2395,6 +2395,32 @@ html.dark .retro-photo-dark {
   height: 1.2rem;
 }
 
+.cred-icon-box[data-has-logo="true"] {
+  padding: 0.22rem;
+  background: #f4f6f8;
+  border-color: var(--line);
+}
+
+.cred-icon-box[data-has-logo="true"][data-tone="dark"] {
+  background: #050505;
+}
+
+.cred-icon-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cred-detail-identity {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.cred-detail-identity .cred-icon-box {
+  margin-top: 0.12rem;
+}
+
 .cred-row-body {
   display: grid;
   gap: 0.25rem;

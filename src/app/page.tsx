@@ -30,7 +30,10 @@ export default function HomePage() {
               <span className="line">Selected work.</span>
             </span>
           </h2>
-          <p className="section-lead">Featured projects I&apos;ve built.</p>
+          <p className="section-lead">
+            Featured work first, followed by more solo, team, and hackathon
+            builds.
+          </p>
         </div>
         <ProjectsArchive projects={projects} />
       </section>

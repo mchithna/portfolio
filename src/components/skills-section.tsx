@@ -6,24 +6,24 @@ import { PcTower } from "./pc-tower";
 import { SkillIcon } from "./skill-icons";
 
 const categoryOrder: SkillCategory[] = [
-  "cloud",
   "languages",
-  "frameworks",
-  "tools",
+  "frontend",
+  "backend",
+  "cloud",
 ];
 
 const categoryLabels: Record<SkillCategory, string> = {
-  cloud: "Cloud",
   languages: "Languages",
-  frameworks: "Frameworks",
-  tools: "Tools",
+  frontend: "Frontend & Mobile",
+  backend: "Backend & Databases",
+  cloud: "Cloud, DevOps & AI",
 };
 
 const categoryFullNames: Record<SkillCategory, string> = {
-  cloud: "Cloud & DevOps",
   languages: "Languages",
-  frameworks: "Frameworks",
-  tools: "Tools & Systems",
+  frontend: "Frontend & Mobile",
+  backend: "Backend & Databases",
+  cloud: "Cloud, DevOps & AI",
 };
 
 const tierLabels: Record<SkillTier, string> = {

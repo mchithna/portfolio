@@ -216,33 +216,31 @@ export function CredentialManager({
           <i className="os-led os-led-teal" aria-hidden="true" />
           <span>CREDMGR.EXE</span>
         </div>
-        <span>VIEW: DETAILS</span>
-      </div>
-
-      {presentCategories.length > 1 ? (
-        <div className="cred-filters" role="group" aria-label="Filter credentials by category">
-          <button
-            type="button"
-            className="cred-filter-btn"
-            aria-pressed={filter === "all"}
-            onClick={() => setFilter("all")}
-          >
-            All <span className="os-filter-count">({certifications.length})</span>
-          </button>
-          {presentCategories.map(({ category, count }) => (
+        {presentCategories.length > 1 ? (
+          <div className="cred-filters" role="group" aria-label="Filter credentials by category">
             <button
-              key={category}
               type="button"
               className="cred-filter-btn"
-              aria-pressed={filter === category}
-              onClick={() => setFilter(category)}
+              aria-pressed={filter === "all"}
+              onClick={() => setFilter("all")}
             >
-              {categoryMeta[category].filterLabel}{" "}
-              <span className="os-filter-count">({count})</span>
+              All <span className="os-filter-count">({certifications.length})</span>
             </button>
-          ))}
-        </div>
-      ) : null}
+            {presentCategories.map(({ category, count }) => (
+              <button
+                key={category}
+                type="button"
+                className="cred-filter-btn"
+                aria-pressed={filter === category}
+                onClick={() => setFilter(category)}
+              >
+                {categoryMeta[category].filterLabel}{" "}
+                <span className="os-filter-count">({count})</span>
+              </button>
+            ))}
+          </div>
+        ) : null}
+      </div>
 
       <div className="cred-layout">
         <ul className="cred-list" aria-label="Credential registry">

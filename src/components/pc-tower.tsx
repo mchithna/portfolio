@@ -6,10 +6,10 @@ import type { Skill, SkillCategory, SkillTier } from "../../content/schema";
 import { SkillIcon } from "./skill-icons";
 
 const categoryNames: Record<SkillCategory, string> = {
-  cloud: "Cloud & DevOps",
   languages: "Languages",
-  frameworks: "Frameworks",
-  tools: "Tools & Systems",
+  frontend: "Frontend & Mobile",
+  backend: "Backend & Databases",
+  cloud: "Cloud, DevOps & AI",
 };
 
 const tierNames: Record<SkillTier, string> = {

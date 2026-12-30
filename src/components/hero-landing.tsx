@@ -1,4 +1,5 @@
 import type { Profile, Project } from "../../content/schema";
+import { isVerifiedUrl } from "@/lib/content-helpers";
 import { RetroPc } from "./retro-pc";
 
 export function HeroLanding({
@@ -8,6 +9,9 @@ export function HeroLanding({
   profile: Profile;
   projects: Project[];
 }) {
+  const hasGithub = isVerifiedUrl(profile.githubUrl);
+  const hasLinkedin = isVerifiedUrl(profile.linkedinUrl);
+
   return (
     <section id="home" className="hero page-wrap">
       <div className="hero-stage">
@@ -18,12 +22,9 @@ export function HeroLanding({
             <span aria-hidden="true"> · </span>
             {profile.location}
           </p>
-          <h1 className="hero-name">Minal Chithna</h1>
-          <p className="hero-role">Cloud and fullstack engineer</p>
-          <p className="hero-line">
-            Computer science undergraduate building toward software and cloud
-            internships.
-          </p>
+          <h1 className="hero-name">{profile.name}</h1>
+          <p className="hero-role">{profile.role}</p>
+          <p className="hero-line">{profile.headline}</p>
           <div className="hero-actions">
             <a className="btn" href="#projects">
               See selected work
@@ -35,10 +36,20 @@ export function HeroLanding({
               Contact
             </a>
           </div>
-          <p className="hero-socials">
-            <span>GitHub · {profile.githubUrl}</span>
-            <span>LinkedIn · {profile.linkedinUrl}</span>
-          </p>
+          {hasGithub || hasLinkedin ? (
+            <p className="hero-socials">
+              {hasGithub ? (
+                <a href={profile.githubUrl} target="_blank" rel="noreferrer">
+                  GitHub
+                </a>
+              ) : null}
+              {hasLinkedin ? (
+                <a href={profile.linkedinUrl} target="_blank" rel="noreferrer">
+                  LinkedIn
+                </a>
+              ) : null}
+            </p>
+          ) : null}
         </div>
         <RetroPc profile={profile} projects={projects} />
       </div>

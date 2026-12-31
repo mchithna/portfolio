@@ -20,11 +20,14 @@ All facts below come from the current portfolio content in `content/*.ts`. Use t
 
 **Headline**
 
-Computer Science undergraduate building cloud, API, and applied AI systems.
+Computer Science undergraduate focused on Software Engineering, Cloud, and applied AI.
 
-**Bio / professional summary**
+**Bio / professional summary** (`profile.bio` — bullets + closing sentence for the retro About window)
 
-I'm a Computer Science undergraduate at NSBM Green University, working across cloud platforms, containers, and applied AI. I like getting the architecture right first, then shipping something people can actually use.
+- Computer Science undergraduate at NSBM
+- Working across SWE, cloud platforms, and applied AI
+
+Closing: I like getting the architecture right first, then shipping something people can actually use.
 
 ---
 
@@ -34,7 +37,7 @@ I'm a Computer Science undergraduate at NSBM Green University, working across cl
 - **Institution:** NSBM Green University
 - **Period:** 2024 – Present
 - **Status:** In progress
-- **Summary:** Pursuing an undergraduate degree in Computer Science.
+- **Summary:** Pursuing an undergraduate degree in Computer Science. Current GPA: 3.96.
 - **Logo:** `/logos/education/nsbm.png`
 
 ### Volunteer — NSBM IEEE Student Branch
@@ -43,16 +46,16 @@ I'm a Computer Science undergraduate at NSBM Green University, working across cl
 - **Logo:** `/logos/education/ieee.jpg`
 
 ### Executive Committee — NSBM Artificial Intelligence Association
-- **Period:** 2025 – Present
+- **Period:** 2026 – Present
 - **Status:** Active
 - **Summary:** Serving on the Executive Committee of the NSBM Artificial Intelligence Association, supporting campus AI initiatives and community events.
 - **Logo:** `/logos/education/naia.png`
 
 ### Committee Member — AWS Student Builder Group
-- **Period:** 2025 – Present
+- **Period:** 2026 – Present
 - **Status:** Active
 - **Summary:** Active committee member at NSBM Green University, contributing to cloud-focused student workshops and community programs.
-- **Logo:** pending
+- **Logo:** `/logos/education/aws-sbg.png`
 
 ### Advanced Level — Physical Sciences
 - **Institution:** Dharmaraja College, Kandy
@@ -103,6 +106,7 @@ Featured projects are listed first.
 - **Type:** Solo
 - **Role:** Solo engineer
 - **GitHub:** https://github.com/mchithna/ZeroLeak
+- **Live demo:** https://main.d39fnv5yp8ah5j.amplifyapp.com/
 - **Summary:** Serverless AWS platform that sanitizes images by blurring faces/plates, redacting PII, and stripping EXIF metadata.
 - **Overview:** Processes uploads asynchronously via S3, SQS, Lambda, Rekognition, Textract, and Comprehend, deleting raw originals and returning clean images with SHA-256 receipts.
 - **Contribution:** Built end-to-end—AWS serverless pipeline, Python Lambdas, React/Tailwind frontend, and Amplify deployment.
@@ -147,6 +151,7 @@ Featured projects are listed first.
 - **Type:** Solo
 - **Role:** Solo engineer
 - **GitHub:** https://github.com/mchithna/PathFinder
+- **Live demo:** https://mchithna.github.io/PathFinder/
 - **Summary:** Interactive maze generator and pathfinding visualizer built in Python/Pygame and compiled to WebAssembly.
 - **Overview:** Built as a CS50x final project, it visualizes procedural maze generation and graph search algorithms step by step directly in the browser via Pygbag.
 - **Contribution:** Built the maze generator, pathfinding solvers, Pygame UI, documentation, and WebAssembly build.
@@ -268,6 +273,7 @@ Listed in the same order as the portfolio.
 - **Date:** Apr 2026
 - **Credential ID:** 7a8d97f4-3839-4ba8-a815-2e4bc093ea13
 - **Summary:** Computer science foundations, including C programming.
+- **Logo:** `/logos/issuers/harvard.png`
 - **Verify:** https://certificates.cs50.io/7a8d97f4-3839-4ba8-a815-2e4bc093ea13.pdf?size=letter
 
 #### CS50P: Introduction to Programming with Python
@@ -275,6 +281,7 @@ Listed in the same order as the portfolio.
 - **Date:** Jan 2025
 - **Credential ID:** ae9bd06c-3aa2-4465-8d77-06519a2c7abe
 - **Summary:** Programming foundations with Python.
+- **Logo:** `/logos/issuers/harvard.png`
 - **Verify:** https://certificates.cs50.io/ae9bd06c-3aa2-4465-8d77-06519a2c7abe.pdf?size=letter
 
 ### Professional certifications
@@ -283,24 +290,28 @@ Listed in the same order as the portfolio.
 - **Issuer:** Oracle
 - **Date:** Aug 2025
 - **Summary:** Artificial intelligence foundations on Oracle Cloud Infrastructure.
+- **Logo:** `/logos/issuers/oracle.svg`
 - **Verify:** https://catalog-education.oracle.com/ords/certview/sharebadge?id=EC7C111EF35A694B257E63FA95C73C849E44C1A25BF55BB01AE3AAC56FB4EEAB
 
 #### Docker Foundations Professional Certificate
 - **Issuer:** Docker, Inc.
 - **Date:** Jan 2026
 - **Summary:** Docker products and containerization fundamentals.
+- **Logo:** `/logos/issuers/docker.svg`
 - **Verify:** https://www.linkedin.com/learning/certificates/6b98765cdce8cd5e07764be6765ac922337b13d9e002252c4ba7e63d82bbd5e8/
 
 #### Oracle Data Platform 2025 Certified Foundations Associate
 - **Issuer:** Oracle
 - **Date:** Nov 2025
 - **Summary:** Data migration and Oracle Database foundations.
+- **Logo:** `/logos/issuers/oracle.svg`
 - **Verify:** https://catalog-education.oracle.com/ords/certview/sharebadge?id=A583976DD83825331B68B623618F50CBE1BEE8C4304B088C62D4A863E98D726A
 
 #### Oracle Cloud Infrastructure 2025 Certified Generative AI Professional
 - **Issuer:** Oracle
 - **Date:** Oct 2025
 - **Summary:** Generative AI on Oracle Cloud Infrastructure.
+- **Logo:** `/logos/issuers/oracle.svg`
 - **Verify:** https://catalog-education.oracle.com/ords/certview/sharebadge?id=02BFAC9537A6A3080C15DEAB6A6606AE102652957F94502CCBC5F77012AE680F
 
 #### Multicloud Network Associate
@@ -308,6 +319,7 @@ Listed in the same order as the portfolio.
 - **Date:** Oct 2025
 - **Credential ID:** 824051d8-94d2-4d74-ac03-29d1155790cf
 - **Summary:** Networking and cloud computing across multicloud environments.
+- **Logo:** `/logos/issuers/aviatrix.svg`
 - **Verify:** https://www.credly.com/badges/824051d8-94d2-4d74-ac03-29d1155790cf/linked_in_profile
 
 ### Learning badges
@@ -317,6 +329,7 @@ Listed in the same order as the portfolio.
 - **Date:** Sep 2025
 - **Credential ID:** Ylss5_O_QmGQF5_YZ1kJ1Q
 - **Summary:** API development fundamentals with Postman.
+- **Logo:** `/logos/issuers/postman.svg`
 - **Verify:** https://badgr.com/public/assertions/Ylss5_O_QmGQF5_YZ1kJ1Q
 
 #### Gemini Certified University Student
@@ -324,6 +337,7 @@ Listed in the same order as the portfolio.
 - **Date:** Nov 2025
 - **Credential ID:** 43401666-d55d-48be-ad61-4382cbe92e74
 - **Summary:** University student credential covering artificial intelligence.
+- **Logo:** `/logos/issuers/gemini.svg`
 - **Verify:** https://edu.google.accredible.com/43401666-d55d-48be-ad61-4382cbe92e74
 
 #### AWS Educate Machine Learning Foundations
@@ -331,6 +345,7 @@ Listed in the same order as the portfolio.
 - **Date:** Sep 2025
 - **Credential ID:** 59548470-c9dd-497b-8d61-7f29b31ab060
 - **Summary:** Training badge covering machine learning foundations.
+- **Logo:** `/logos/issuers/aws.svg`
 - **Verify:** https://www.credly.com/badges/59548470-c9dd-497b-8d61-7f29b31ab060/linked_in_profile
 
 ---

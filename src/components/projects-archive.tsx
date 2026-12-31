@@ -58,6 +58,7 @@ export function ProjectsArchive({ projects }: { projects: Project[] }) {
   const trackRef = useRef<HTMLUListElement>(null);
   const scrollRafRef = useRef<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const lightboxRef = useRef<HTMLDialogElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const triggerMapRef = useRef<Map<string, HTMLButtonElement | null>>(new Map());
   const lastTriggerKeyRef = useRef<string | null>(null);
@@ -148,14 +149,15 @@ export function ProjectsArchive({ projects }: { projects: Project[] }) {
 
   useEffect(() => {
     if (!lightboxImage) return;
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        event.stopPropagation();
-        setLightboxImage(null);
-      }
+    const lightbox = lightboxRef.current;
+    if (lightbox && !lightbox.open) {
+      lightbox.showModal();
     }
-    window.addEventListener("keydown", onKeyDown, true);
-    return () => window.removeEventListener("keydown", onKeyDown, true);
+    return () => {
+      if (lightbox?.open) {
+        lightbox.close();
+      }
+    };
   }, [lightboxImage]);
 
   function handleFilterChange(nextFilter: "all" | ProjectType) {
@@ -685,28 +687,42 @@ export function ProjectsArchive({ projects }: { projects: Project[] }) {
       </dialog>
 
       {lightboxImage ? (
-        <div
+        <dialog
+          ref={lightboxRef}
           className="lightbox-backdrop"
-          role="dialog"
-          aria-modal="true"
           aria-label="Enlarged project screenshot"
-          onClick={() => setLightboxImage(null)}
+          onClose={() => setLightboxImage(null)}
+          onClick={(event) => {
+            if (event.target === lightboxRef.current) {
+              lightboxRef.current.close();
+            }
+          }}
         >
-          <div className="lightbox-frame" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="lightbox-frame"
+            onClick={(event) => event.stopPropagation()}
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={lightboxImage.src} alt={lightboxImage.alt} />
-            <div style={{ display: "flex", justifyContent: "space-between", gap: "1rem", alignItems: "center" }}>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                gap: "1rem",
+                alignItems: "center",
+              }}
+            >
               <span className="project-dialog-bar-title">{lightboxImage.alt}</span>
               <button
                 type="button"
                 className="project-dialog-close"
-                onClick={() => setLightboxImage(null)}
+                onClick={() => lightboxRef.current?.close()}
               >
                 Close [×]
               </button>
             </div>
           </div>
-        </div>
+        </dialog>
       ) : null}
     </div>
   );

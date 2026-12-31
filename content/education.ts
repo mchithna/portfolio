@@ -7,7 +7,7 @@ export const education = defineContent(educationSchema, {
     period: "2024 – Present",
     logoSrc: "/logos/education/nsbm.png",
     logoAlt: "NSBM Green University logo",
-    logoTone: "dark",
+    logoTone: "light",
     logoShape: "wide",
   },
   clubs: [
@@ -24,7 +24,7 @@ export const education = defineContent(educationSchema, {
     {
       name: "NSBM Artificial Intelligence Association",
       role: "Executive Committee",
-      period: "2025 – Present",
+      period: "2026 – Present",
       summary:
         "Serving on the Executive Committee of the NSBM Artificial Intelligence Association, supporting campus AI initiatives and community events.",
       logoSrc: "/logos/education/naia.png",
@@ -34,9 +34,12 @@ export const education = defineContent(educationSchema, {
     {
       name: "AWS Student Builder Group",
       role: "Committee Member",
-      period: "2025 – Present",
+      period: "2026 – Present",
       summary:
         "Active committee member at NSBM Green University, contributing to cloud-focused student workshops and community programs.",
+      logoSrc: "/logos/education/aws-sbg.png",
+      logoAlt: "AWS Student Builder Group logo",
+      logoTone: "dark",
     },
   ],
   milestones: [
@@ -46,11 +49,12 @@ export const education = defineContent(educationSchema, {
       date: "2024 – Present",
       title: "Bachelor's Degree in Computer Science",
       organization: "NSBM Green University",
-      summary: "Pursuing an undergraduate degree in Computer Science.",
+      summary:
+        "Pursuing an undergraduate degree in Computer Science. Current GPA: 3.96.",
       status: "In progress",
       logoSrc: "/logos/education/nsbm.png",
       logoAlt: "NSBM Green University logo",
-      logoTone: "dark",
+      logoTone: "light",
       logoShape: "wide",
     },
     {
@@ -68,7 +72,7 @@ export const education = defineContent(educationSchema, {
     {
       id: "ai-association-exec",
       branch: "leadership",
-      date: "2025 – Present",
+      date: "2026 – Present",
       title: "Executive Committee",
       organization: "NSBM AI Association",
       summary:
@@ -81,12 +85,15 @@ export const education = defineContent(educationSchema, {
     {
       id: "aws-sbg-committee",
       branch: "leadership",
-      date: "2025 – Present",
+      date: "2026 – Present",
       title: "Committee Member",
       organization: "AWS Student Builder Group",
       summary:
         "Active committee member at NSBM Green University, contributing to cloud-focused student workshops and community programs.",
       status: "Active",
+      logoSrc: "/logos/education/aws-sbg.png",
+      logoAlt: "AWS Student Builder Group logo",
+      logoTone: "dark",
     },
     {
       id: "al-physical-sciences",
@@ -97,7 +104,7 @@ export const education = defineContent(educationSchema, {
       summary: "Completed secondary education in the Physical Sciences stream.",
       logoSrc: "/logos/education/dharmaraja.png",
       logoAlt: "Dharmaraja College crest",
-      logoTone: "dark",
+      logoTone: "light",
     },
   ],
 });

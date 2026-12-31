@@ -40,11 +40,13 @@ export const projects = defineContent(z.array(projectSchema).min(1), [
     ],
     preview: {
       kind: "screenshot",
+      src: "/projects/zeroleak.png",
       alt: "ZeroLeak image sanitization interface",
     },
     links: {
       caseStudy: true,
       github: "https://github.com/mchithna/ZeroLeak",
+      liveDemo: "https://main.d39fnv5yp8ah5j.amplifyapp.com/",
     },
     featured: true,
   },
@@ -78,6 +80,7 @@ export const projects = defineContent(z.array(projectSchema).min(1), [
     ],
     preview: {
       kind: "screenshot",
+      src: "/projects/semest.png",
       alt: "Semest GPA and academic progress tracker",
     },
     links: {
@@ -119,6 +122,7 @@ export const projects = defineContent(z.array(projectSchema).min(1), [
     ],
     preview: {
       kind: "screenshot",
+      src: "/projects/recruiter-ai.png",
       alt: "Recruiter-AI recruitment dashboards",
     },
     links: {
@@ -156,11 +160,13 @@ export const projects = defineContent(z.array(projectSchema).min(1), [
     ],
     preview: {
       kind: "screenshot",
+      src: "/projects/pathfinder.png",
       alt: "PathFinder maze and pathfinding visualizer",
     },
     links: {
       caseStudy: true,
       github: "https://github.com/mchithna/PathFinder",
+      liveDemo: "https://mchithna.github.io/PathFinder/",
     },
     featured: false,
   },
@@ -185,6 +191,7 @@ export const projects = defineContent(z.array(projectSchema).min(1), [
     ],
     preview: {
       kind: "screenshot",
+      src: "/projects/nasa-sdk.jpg",
       alt: "nasa-sdk TypeScript client",
     },
     links: {
@@ -307,6 +314,7 @@ export const projects = defineContent(z.array(projectSchema).min(1), [
     ],
     preview: {
       kind: "screenshot",
+      src: "/projects/suwadaru.png",
       alt: "Suwadaru child health and wellness app",
     },
     links: {
@@ -346,6 +354,7 @@ export const projects = defineContent(z.array(projectSchema).min(1), [
     ],
     preview: {
       kind: "screenshot",
+      src: "/projects/crisis-copilot.png",
       alt: "CrisisCopilot emergency coordination dashboard",
     },
     links: {
@@ -385,6 +394,7 @@ export const projects = defineContent(z.array(projectSchema).min(1), [
     ],
     preview: {
       kind: "screenshot",
+      src: "/projects/nova.jpg",
       alt: "Nova Explorer space mission platform",
     },
     links: {

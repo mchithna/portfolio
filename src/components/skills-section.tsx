@@ -90,7 +90,11 @@ export function SkillsSection({ skills }: { skills: Skill[] }) {
                         onBlur={() => setHoveredId(null)}
                       >
                         <span className="skill-token-icon" aria-hidden="true">
-                          <SkillIcon icon={skill.icon} variant="badge" />
+                          <SkillIcon
+                            icon={skill.icon}
+                            iconUrl={skill.iconUrl}
+                            variant="badge"
+                          />
                         </span>
                         <span className="skill-token-name">{skill.name}</span>
                       </button>

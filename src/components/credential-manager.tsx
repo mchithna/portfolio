@@ -31,6 +31,32 @@ function resolveCategory(cert: Certification): CertificationCategory {
   return cert.featured ? "certification" : "course";
 }
 
+function CredentialMark({
+  cert,
+  category,
+}: {
+  cert: Certification;
+  category: CertificationCategory;
+}) {
+  const hasLogo = isVerifiedUrl(cert.logoSrc, { allowRelative: true });
+
+  return (
+    <span
+      className="cred-icon-box"
+      data-category={category}
+      data-has-logo={hasLogo ? "true" : undefined}
+      data-tone={hasLogo ? (cert.logoTone ?? "light") : undefined}
+    >
+      {hasLogo ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={cert.logoSrc} alt="" />
+      ) : (
+        <CredentialIcon category={category} />
+      )}
+    </span>
+  );
+}
+
 function CredentialIcon({ category }: { category: CertificationCategory }) {
   if (category === "certification") {
     return (
@@ -90,7 +116,10 @@ function CredentialDetailBody({
             </span>
           ) : null}
         </div>
-        <h3 className="cred-detail-title">{cert.name}</h3>
+        <div className="cred-detail-identity">
+          <CredentialMark cert={cert} category={category} />
+          <h3 className="cred-detail-title">{cert.name}</h3>
+        </div>
       </div>
 
       <dl className="cred-dl">
@@ -261,9 +290,7 @@ export function CredentialManager({
                   aria-pressed={isSelected}
                   onClick={() => setSelectedId(cert.id)}
                 >
-                  <span className="cred-icon-box" data-category={category}>
-                    <CredentialIcon category={category} />
-                  </span>
+                  <CredentialMark cert={cert} category={category} />
                   <span className="cred-row-body">
                     <span className="cred-row-title">{cert.name}</span>
                     <span className="cred-row-issuer">{cert.issuer}</span>

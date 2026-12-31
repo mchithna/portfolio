@@ -18,12 +18,6 @@ const tierNames: Record<SkillTier, string> = {
   familiar: "Familiar",
 };
 
-const tierBaseScale: Record<SkillTier, number> = {
-  core: 1.08,
-  proficient: 0.96,
-  familiar: 0.84,
-};
-
 export function PcTower({
   skills,
   activeId,
@@ -89,8 +83,7 @@ export function PcTower({
               const sticker = skill.sticker!;
               const isActive = activeId === skill.id;
               const isDimmed = Boolean(activeId && !isActive);
-              const computedScale =
-                (sticker.scale ?? 1) * tierBaseScale[skill.tier];
+              const computedScale = sticker.scale ?? 1;
 
               return (
                 <button
@@ -115,7 +108,11 @@ export function PcTower({
                   onBlur={() => onHover?.(null)}
                 >
                   <span className="tower-sticker-die">
-                    <SkillIcon icon={skill.icon} variant="sticker" />
+                    <SkillIcon
+                      icon={skill.icon}
+                      iconUrl={skill.iconUrl}
+                      variant="sticker"
+                    />
                   </span>
                 </button>
               );

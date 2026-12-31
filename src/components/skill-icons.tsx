@@ -1,3 +1,4 @@
+/** Map `icon` keys from `content/skills.ts` → files under `public/icons/skills/`. */
 const skillLogos: Record<string, string> = {
   typescript: "/icons/skills/typescript.svg",
   python: "/icons/skills/python.svg",
@@ -8,21 +9,24 @@ const skillLogos: Record<string, string> = {
   flutter: "/icons/skills/flutter.svg",
   postgres: "/icons/skills/postgres.svg",
   nodejs: "/icons/skills/nodejs.svg",
-  dotnet: "/icons/skills/dotnet.svg",
+  dotnet: "/icons/skills/dotnet.png",
   api: "/icons/skills/api.svg",
   aws: "/icons/skills/aws.svg",
-  ai: "/icons/skills/ai.svg",
+  ai: "/icons/skills/ai.png",
   docker: "/icons/skills/docker.svg",
-  "github-actions": "/icons/skills/github-actions.svg",
+  "github-actions": "/icons/skills/github-actions.png",
 };
 
 export function SkillIcon({
   icon,
+  iconUrl,
+  variant = "badge",
 }: {
   icon: string;
+  iconUrl?: string;
   variant?: "badge" | "sticker";
 }) {
-  const src = skillLogos[icon];
+  const src = iconUrl ?? skillLogos[icon];
 
   if (!src) {
     return (
@@ -51,6 +55,10 @@ export function SkillIcon({
 
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={src} alt="" />
+    <img
+      src={src}
+      alt=""
+      className={variant === "sticker" ? "skill-sticker-art" : undefined}
+    />
   );
 }

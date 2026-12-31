@@ -15,6 +15,8 @@ export const certifications = defineContent(z.array(certificationSchema), [
     logoTone: "dark",
     verifyUrl:
       "https://certificates.cs50.io/7a8d97f4-3839-4ba8-a815-2e4bc093ea13.pdf?size=letter",
+    imageSrc: "/certs/cs50x.png",
+    imageAlt: "CS50x Introduction to Computer Science certificate",
     featured: true,
   },
   {
@@ -30,6 +32,8 @@ export const certifications = defineContent(z.array(certificationSchema), [
     logoTone: "dark",
     verifyUrl:
       "https://certificates.cs50.io/ae9bd06c-3aa2-4465-8d77-06519a2c7abe.pdf?size=letter",
+    imageSrc: "/certs/cs50p.png",
+    imageAlt: "CS50P Introduction to Programming with Python certificate",
     featured: false,
   },
   {
@@ -44,6 +48,8 @@ export const certifications = defineContent(z.array(certificationSchema), [
     logoTone: "light",
     verifyUrl:
       "https://catalog-education.oracle.com/ords/certview/sharebadge?id=EC7C111EF35A694B257E63FA95C73C849E44C1A25BF55BB01AE3AAC56FB4EEAB",
+    imageSrc: "/certs/oci-ai-foundations.png",
+    imageAlt: "Oracle Cloud Infrastructure AI Foundations Associate badge",
     featured: false,
   },
   {
@@ -58,6 +64,8 @@ export const certifications = defineContent(z.array(certificationSchema), [
     logoTone: "light",
     verifyUrl:
       "https://www.linkedin.com/learning/certificates/6b98765cdce8cd5e07764be6765ac922337b13d9e002252c4ba7e63d82bbd5e8/",
+    imageSrc: "/certs/docker-foundations.jpg",
+    imageAlt: "Docker Foundations Professional Certificate",
     featured: true,
   },
   {
@@ -72,6 +80,8 @@ export const certifications = defineContent(z.array(certificationSchema), [
     logoAlt: "Postman logo",
     logoTone: "light",
     verifyUrl: "https://badgr.com/public/assertions/Ylss5_O_QmGQF5_YZ1kJ1Q",
+    imageSrc: "/certs/postman-api-student-expert.png",
+    imageAlt: "Postman API Fundamentals Student Expert badge",
     featured: false,
   },
   {
@@ -86,6 +96,8 @@ export const certifications = defineContent(z.array(certificationSchema), [
     logoTone: "light",
     verifyUrl:
       "https://catalog-education.oracle.com/ords/certview/sharebadge?id=A583976DD83825331B68B623618F50CBE1BEE8C4304B088C62D4A863E98D726A",
+    imageSrc: "/certs/oracle-data-platform-foundations.png",
+    imageAlt: "Oracle Data Platform Foundations Associate badge",
     featured: false,
   },
   {
@@ -101,6 +113,8 @@ export const certifications = defineContent(z.array(certificationSchema), [
     logoTone: "light",
     verifyUrl:
       "https://edu.google.accredible.com/43401666-d55d-48be-ad61-4382cbe92e74",
+    imageSrc: "/certs/gemini-university-student.png",
+    imageAlt: "Gemini Certified University Student credential",
     featured: false,
   },
   {
@@ -115,6 +129,8 @@ export const certifications = defineContent(z.array(certificationSchema), [
     logoTone: "light",
     verifyUrl:
       "https://catalog-education.oracle.com/ords/certview/sharebadge?id=02BFAC9537A6A3080C15DEAB6A6606AE102652957F94502CCBC5F77012AE680F",
+    imageSrc: "/certs/oci-genai-professional.png",
+    imageAlt: "Oracle Cloud Infrastructure Generative AI Professional badge",
     featured: true,
   },
   {
@@ -130,6 +146,8 @@ export const certifications = defineContent(z.array(certificationSchema), [
     logoTone: "light",
     verifyUrl:
       "https://www.credly.com/badges/824051d8-94d2-4d74-ac03-29d1155790cf/linked_in_profile",
+    imageSrc: "/certs/aviatrix-multicloud-network.png",
+    imageAlt: "Aviatrix ACE Associate multicloud network certification badge",
     featured: false,
   },
   {
@@ -145,6 +163,8 @@ export const certifications = defineContent(z.array(certificationSchema), [
     logoTone: "light",
     verifyUrl:
       "https://www.credly.com/badges/59548470-c9dd-497b-8d61-7f29b31ab060/linked_in_profile",
+    imageSrc: "/certs/aws-educate-ml-foundations.png",
+    imageAlt: "AWS Educate Machine Learning Foundations trained badge",
     featured: false,
   },
 ]);

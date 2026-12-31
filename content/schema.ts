@@ -26,7 +26,10 @@ export const profileSchema = z.object({
   utcLabel: z.string().min(1),
   status: z.string().min(1),
   headline: z.string().min(1),
-  bio: z.string().min(1),
+  bio: z.object({
+    bullets: z.array(z.string().min(1)).min(1),
+    closing: z.string().min(1),
+  }),
   role: z.string().min(1),
   email: z.string().min(1),
   githubUrl: z.string().min(1),

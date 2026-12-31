@@ -3,7 +3,8 @@ import { defineContent, skillSchema } from "./schema";
 
 /**
  * Technical stack and MC-98 tower sticker layout.
- * Coordinates (x, y) are normalized 0–100% positions on the tower's flat side panel.
+ * Coordinates (x, y) are normalized 0–100% on the tower side panel — scattered
+ * (not aligned to the registry table rows). Tune in content or via admin editor later.
  */
 export const skills = defineContent(z.array(skillSchema).min(1), [
   {
@@ -12,7 +13,7 @@ export const skills = defineContent(z.array(skillSchema).min(1), [
     category: "languages",
     tier: "core",
     icon: "typescript",
-    sticker: { x: 16, y: 16, scale: 0.82, rotate: -5, zIndex: 4 },
+    sticker: { x: 24, y: 20, scale: 1, rotate: -11, zIndex: 4 },
   },
   {
     id: "python",
@@ -20,7 +21,7 @@ export const skills = defineContent(z.array(skillSchema).min(1), [
     category: "languages",
     tier: "core",
     icon: "python",
-    sticker: { x: 39, y: 18, scale: 0.8, rotate: 4, zIndex: 3 },
+    sticker: { x: 51, y: 14, scale: 1, rotate: 8, zIndex: 3 },
   },
   {
     id: "sql",
@@ -28,7 +29,7 @@ export const skills = defineContent(z.array(skillSchema).min(1), [
     category: "languages",
     tier: "proficient",
     icon: "sql",
-    sticker: { x: 62, y: 16, scale: 0.76, rotate: -3, zIndex: 5 },
+    sticker: { x: 76, y: 26, scale: 1, rotate: -7, zIndex: 5 },
   },
   {
     id: "csharp",
@@ -36,7 +37,7 @@ export const skills = defineContent(z.array(skillSchema).min(1), [
     category: "languages",
     tier: "proficient",
     icon: "csharp",
-    sticker: { x: 84, y: 18, scale: 0.74, rotate: 6, zIndex: 2 },
+    sticker: { x: 88, y: 54, scale: 1, rotate: 12, zIndex: 2 },
   },
   {
     id: "react",
@@ -44,7 +45,7 @@ export const skills = defineContent(z.array(skillSchema).min(1), [
     category: "frontend",
     tier: "core",
     icon: "react",
-    sticker: { x: 16, y: 39, scale: 0.82, rotate: 5, zIndex: 4 },
+    sticker: { x: 15, y: 44, scale: 1, rotate: 9, zIndex: 4 },
   },
   {
     id: "tailwind",
@@ -52,7 +53,7 @@ export const skills = defineContent(z.array(skillSchema).min(1), [
     category: "frontend",
     tier: "core",
     icon: "tailwind",
-    sticker: { x: 39, y: 41, scale: 0.8, rotate: -4, zIndex: 3 },
+    sticker: { x: 37, y: 36, scale: 1, rotate: -6, zIndex: 3 },
   },
   {
     id: "flutter",
@@ -60,7 +61,7 @@ export const skills = defineContent(z.array(skillSchema).min(1), [
     category: "frontend",
     tier: "familiar",
     icon: "flutter",
-    sticker: { x: 62, y: 39, scale: 0.72, rotate: 4, zIndex: 2 },
+    sticker: { x: 61, y: 48, scale: 1, rotate: 5, zIndex: 2 },
   },
   {
     id: "postgres-supabase",
@@ -68,7 +69,7 @@ export const skills = defineContent(z.array(skillSchema).min(1), [
     category: "backend",
     tier: "core",
     icon: "postgres",
-    sticker: { x: 84, y: 41, scale: 0.8, rotate: -6, zIndex: 5 },
+    sticker: { x: 80, y: 71, scale: 1, rotate: -9, zIndex: 5 },
   },
   {
     id: "nodejs",
@@ -76,7 +77,7 @@ export const skills = defineContent(z.array(skillSchema).min(1), [
     category: "backend",
     tier: "proficient",
     icon: "nodejs",
-    sticker: { x: 16, y: 62, scale: 0.76, rotate: -2, zIndex: 3 },
+    sticker: { x: 26, y: 68, scale: 1, rotate: -4, zIndex: 3 },
   },
   {
     id: "dotnet",
@@ -84,7 +85,7 @@ export const skills = defineContent(z.array(skillSchema).min(1), [
     category: "backend",
     tier: "proficient",
     icon: "dotnet",
-    sticker: { x: 39, y: 64, scale: 0.76, rotate: 3, zIndex: 4 },
+    sticker: { x: 48, y: 58, scale: 1, rotate: 7, zIndex: 4 },
   },
   {
     id: "rest-apis",
@@ -92,7 +93,7 @@ export const skills = defineContent(z.array(skillSchema).min(1), [
     category: "backend",
     tier: "proficient",
     icon: "api",
-    sticker: { x: 62, y: 62, scale: 0.74, rotate: -5, zIndex: 2 },
+    sticker: { x: 66, y: 34, scale: 1, rotate: -8, zIndex: 2 },
   },
   {
     id: "aws-serverless",
@@ -100,7 +101,7 @@ export const skills = defineContent(z.array(skillSchema).min(1), [
     category: "cloud",
     tier: "core",
     icon: "aws",
-    sticker: { x: 84, y: 64, scale: 0.82, rotate: 4, zIndex: 6 },
+    sticker: { x: 44, y: 84, scale: 1, rotate: 6, zIndex: 6 },
   },
   {
     id: "ai-llm",
@@ -108,7 +109,7 @@ export const skills = defineContent(z.array(skillSchema).min(1), [
     category: "cloud",
     tier: "proficient",
     icon: "ai",
-    sticker: { x: 16, y: 85, scale: 0.76, rotate: 5, zIndex: 3 },
+    sticker: { x: 17, y: 82, scale: 1, rotate: 10, zIndex: 3 },
   },
   {
     id: "docker",
@@ -116,7 +117,7 @@ export const skills = defineContent(z.array(skillSchema).min(1), [
     category: "cloud",
     tier: "familiar",
     icon: "docker",
-    sticker: { x: 39, y: 87, scale: 0.72, rotate: -4, zIndex: 4 },
+    sticker: { x: 86, y: 18, scale: 1, rotate: -5, zIndex: 4 },
   },
   {
     id: "github-actions",
@@ -124,6 +125,6 @@ export const skills = defineContent(z.array(skillSchema).min(1), [
     category: "cloud",
     tier: "familiar",
     icon: "github-actions",
-    sticker: { x: 62, y: 85, scale: 0.72, rotate: 6, zIndex: 2 },
+    sticker: { x: 64, y: 76, scale: 1, rotate: 11, zIndex: 2 },
   },
 ]);

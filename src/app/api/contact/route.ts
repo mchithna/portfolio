@@ -134,11 +134,34 @@ export async function POST(request: Request) {
     });
 
     if (!providerResponse.ok) {
+      let providerMessage = "";
+      try {
+        const providerBody = (await providerResponse.json()) as {
+          message?: string;
+        };
+        providerMessage = providerBody.message?.trim() ?? "";
+      } catch {
+        /* ignore parse errors */
+      }
+
+      if (process.env.NODE_ENV === "development" && providerMessage) {
+        console.error("[contact] Resend:", providerMessage);
+      }
+
+      const sandboxHint =
+        fromEmail.includes("onboarding@resend.dev") &&
+        providerMessage.toLowerCase().includes("verified")
+          ? " With Resend’s test sender, deliveries usually must go to an address on your Resend account until you verify a domain."
+          : "";
+
       return Response.json(
         {
           ok: false,
           code: "DELIVERY_FAILED",
           error:
+            (process.env.NODE_ENV === "development" && providerMessage
+              ? `${providerMessage}${sandboxHint}`
+              : null) ??
             "Something went wrong sending your message. Please try again or reach out directly by email.",
         },
         { status: 502 },

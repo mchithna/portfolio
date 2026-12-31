@@ -371,7 +371,12 @@ export function RetroPc({
 
             {openApp === "about" ? (
               <RetroWindow title="About" onClose={() => setOpenApp(null)}>
-                <p>{profile.bio}</p>
+                <ul className="retro-about-bullets">
+                  {profile.bio.bullets.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <p>{profile.bio.closing}</p>
                 <p>
                   {profile.status} · {profile.location}
                 </p>

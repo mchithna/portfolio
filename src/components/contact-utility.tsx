@@ -66,6 +66,16 @@ export function ContactUtility({
     event.preventDefault();
     if (submitState.kind === "submitting") return;
 
+    if (!contactConfigured) {
+      setSubmitState({
+        kind: "error",
+        message: hasEmail
+          ? `The server is not set up to send form mail yet. Please email me at ${profile.email}.`
+          : "The server is not set up to send form mail yet. Add Resend env vars or use a direct email link.",
+      });
+      return;
+    }
+
     const errors = validateClient({ name, email, message });
     setFieldErrors(errors);
 
@@ -207,12 +217,16 @@ export function ContactUtility({
         <div className="connect-form-body">
           {!contactConfigured ? (
             <p className="connect-config-notice">
-              The message form is not sending yet.
+              The message form is not sending yet — add{" "}
+              <code>RESEND_API_KEY</code> and <code>CONTACT_TO_EMAIL</code> to{" "}
+              <code>.env.local</code> (template: <code>env.local.example</code>, guide:{" "}
+              <code>docs/contact-form.md</code>).
               {hasEmail ? (
                 <>
                   {" "}
-                  Email{" "}
-                  <a href={`mailto:${profile.email}`}>{profile.email}</a> directly.
+                  Until then, email{" "}
+                  <a href={`mailto:${profile.email}`}>{profile.email}</a>{" "}
+                  directly.
                 </>
               ) : null}
             </p>
@@ -301,7 +315,9 @@ export function ContactUtility({
               <button
                 type="submit"
                 className="connect-submit-btn"
-                disabled={submitState.kind === "submitting"}
+                disabled={
+                  !contactConfigured || submitState.kind === "submitting"
+                }
               >
                 {submitState.kind === "submitting" ? "Sending..." : "Send message"}
               </button>

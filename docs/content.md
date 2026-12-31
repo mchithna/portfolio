@@ -20,11 +20,14 @@ All facts below come from the current portfolio content in `content/*.ts`. Use t
 
 **Headline**
 
-Computer Science undergraduate building cloud, API, and applied AI systems.
+Computer Science undergraduate focused on Software Engineering, Cloud, and applied AI.
 
-**Bio / professional summary**
+**Bio / professional summary** (`profile.bio` — bullets + closing sentence for the retro About window)
 
-I'm a Computer Science undergraduate at NSBM Green University, working across cloud platforms, containers, and applied AI. I like getting the architecture right first, then shipping something people can actually use.
+- Computer Science undergraduate at NSBM
+- Working across SWE, cloud platforms, and applied AI
+
+Closing: I like getting the architecture right first, then shipping something people can actually use.
 
 ---
 
@@ -34,7 +37,7 @@ I'm a Computer Science undergraduate at NSBM Green University, working across cl
 - **Institution:** NSBM Green University
 - **Period:** 2024 – Present
 - **Status:** In progress
-- **Summary:** Pursuing an undergraduate degree in Computer Science.
+- **Summary:** Pursuing an undergraduate degree in Computer Science. Current GPA: 3.96.
 - **Logo:** `/logos/education/nsbm.png`
 
 ### Volunteer — NSBM IEEE Student Branch
@@ -43,13 +46,13 @@ I'm a Computer Science undergraduate at NSBM Green University, working across cl
 - **Logo:** `/logos/education/ieee.jpg`
 
 ### Executive Committee — NSBM Artificial Intelligence Association
-- **Period:** 2025 – Present
+- **Period:** 2026 – Present
 - **Status:** Active
 - **Summary:** Serving on the Executive Committee of the NSBM Artificial Intelligence Association, supporting campus AI initiatives and community events.
 - **Logo:** `/logos/education/naia.png`
 
 ### Committee Member — AWS Student Builder Group
-- **Period:** 2025 – Present
+- **Period:** 2026 – Present
 - **Status:** Active
 - **Summary:** Active committee member at NSBM Green University, contributing to cloud-focused student workshops and community programs.
 - **Logo:** `/logos/education/aws-sbg.png`
@@ -103,6 +106,7 @@ Featured projects are listed first.
 - **Type:** Solo
 - **Role:** Solo engineer
 - **GitHub:** https://github.com/mchithna/ZeroLeak
+- **Live demo:** https://main.d39fnv5yp8ah5j.amplifyapp.com/
 - **Summary:** Serverless AWS platform that sanitizes images by blurring faces/plates, redacting PII, and stripping EXIF metadata.
 - **Overview:** Processes uploads asynchronously via S3, SQS, Lambda, Rekognition, Textract, and Comprehend, deleting raw originals and returning clean images with SHA-256 receipts.
 - **Contribution:** Built end-to-end—AWS serverless pipeline, Python Lambdas, React/Tailwind frontend, and Amplify deployment.
@@ -147,6 +151,7 @@ Featured projects are listed first.
 - **Type:** Solo
 - **Role:** Solo engineer
 - **GitHub:** https://github.com/mchithna/PathFinder
+- **Live demo:** https://mchithna.github.io/PathFinder/
 - **Summary:** Interactive maze generator and pathfinding visualizer built in Python/Pygame and compiled to WebAssembly.
 - **Overview:** Built as a CS50x final project, it visualizes procedural maze generation and graph search algorithms step by step directly in the browser via Pygbag.
 - **Contribution:** Built the maze generator, pathfinding solvers, Pygame UI, documentation, and WebAssembly build.

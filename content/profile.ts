@@ -9,8 +9,15 @@ export const profile = defineContent(profileSchema, {
   status: "Open to SWE & Cloud Internships",
   role: "Cloud and fullstack engineer",
   headline:
-    "Computer Science undergraduate building cloud, API, and applied AI systems.",
-  bio: "I'm a Computer Science undergraduate at NSBM Green University, working across cloud platforms, containers, and applied AI. I like getting the architecture right first, then shipping something people can actually use.",
+    "Computer Science undergraduate focused on Software Engineering, Cloud, and applied AI.",
+  bio: {
+    bullets: [
+      "Computer Science undergraduate at NSBM",
+      "Working across SWE, cloud platforms, and applied AI",
+    ],
+    closing:
+      "I like getting the architecture right first, then shipping something people can actually use.",
+  },
   email: "mchithna@gmail.com",
   githubUrl: "https://github.com/mchithna",
   linkedinUrl: "https://www.linkedin.com/in/minal-chithna",

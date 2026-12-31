@@ -676,6 +676,20 @@ a {
   margin-bottom: 0.4rem;
 }
 
+.retro-about-bullets {
+  margin: 0 0 0.45rem;
+  padding: 0 0 0 1.1em;
+  list-style: disc;
+}
+
+.retro-about-bullets li {
+  margin-bottom: 0.2rem;
+}
+
+.retro-about-bullets li:last-child {
+  margin-bottom: 0;
+}
+
 .retro-window a {
   color: #1f4f66;
 }
@@ -2195,7 +2209,27 @@ html.dark .retro-photo-dark {
   z-index: 90;
   display: grid;
   place-items: center;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
   padding: 1.5rem;
+  border: none;
+  background: transparent;
+  overflow: hidden;
+  color: var(--ink);
+}
+
+dialog.lightbox-backdrop:not([open]) {
+  display: none;
+}
+
+dialog.lightbox-backdrop::backdrop {
+  background: rgba(12, 10, 14, 0.88);
+}
+
+div.lightbox-backdrop {
   background: rgba(12, 10, 14, 0.88);
 }
 
@@ -2809,11 +2843,11 @@ html.dark .retro-photo-dark {
   height: 2.65rem;
   overflow: hidden;
   border: 1px solid var(--line);
-  background: #050505;
+  background: #ffffff;
 }
 
-.history-logo[data-tone="light"] {
-  background: #f4f6f8;
+.history-logo[data-tone="dark"] {
+  background: #050505;
 }
 
 .history-logo[data-shape="wide"] {
@@ -3510,60 +3544,68 @@ html.dark .tower-photo-dark {
 }
 
 .tower-sticker-die {
-  display: grid;
-  place-items: center;
-  width: 128px;
-  height: 114px;
-  padding: 12px 14px;
-  border-radius: 16px;
-  background: #faf9f5;
-  border: 4px solid #ffffff;
-  box-shadow:
-    0 4px 10px rgba(24, 18, 22, 0.24),
-    0 1px 2px rgba(24, 18, 22, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  background: transparent;
+  border: 0;
+  padding: 0;
 }
 
 .tower-sticker-die svg,
 .tower-sticker-die img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
   display: block;
 }
 
-/* Attenuate white vinyl glare in dark mode to match tower_dark.png studio lighting */
-html.dark .tower-sticker-die {
-  filter: brightness(0.84) contrast(1.04);
-  box-shadow:
-    0 6px 14px rgba(0, 0, 0, 0.5),
-    0 1px 3px rgba(0, 0, 0, 0.45);
+/* Die-cut vinyl: thin white edge + light peel shadow (follows logo alpha) */
+.skill-sticker-art {
+  --sticker-halo: #f8f6f0;
+  --sticker-peel: rgba(22, 16, 20, 0.18);
+  width: 7rem;
+  height: 7rem;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 0 1px var(--sticker-halo))
+    drop-shadow(1px 0 0 var(--sticker-halo))
+    drop-shadow(-1px 0 0 var(--sticker-halo))
+    drop-shadow(0 1px 0 var(--sticker-halo))
+    drop-shadow(0 -1px 0 var(--sticker-halo))
+    drop-shadow(0 2px 4px var(--sticker-peel));
+}
+
+html.dark .skill-sticker-art {
+  --sticker-halo: #ece9e2;
+  --sticker-peel: rgba(0, 0, 0, 0.28);
+  filter:
+    drop-shadow(0 0 1px var(--sticker-halo))
+    drop-shadow(1px 0 0 var(--sticker-halo))
+    drop-shadow(-1px 0 0 var(--sticker-halo))
+    drop-shadow(0 1px 0 var(--sticker-halo))
+    drop-shadow(0 -1px 0 var(--sticker-halo))
+    drop-shadow(0 2px 5px var(--sticker-peel))
+    brightness(0.96);
 }
 
 .tower-sticker[data-dimmed="true"] {
   opacity: 0.52;
 }
 
-.tower-sticker[data-active="true"] .tower-sticker-die {
-  box-shadow:
-    0 0 0 6px var(--focus),
-    0 8px 18px rgba(0, 0, 0, 0.28);
-  filter: brightness(1.02);
-}
-
+.tower-sticker[data-active="true"],
 .tower-sticker:focus-visible {
   outline: none;
 }
 
+.tower-sticker[data-active="true"] .tower-sticker-die,
 .tower-sticker:focus-visible .tower-sticker-die {
-  box-shadow:
-    0 0 0 6px var(--focus),
-    0 8px 18px rgba(0, 0, 0, 0.28);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--focus) 55%, transparent));
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .tower-sticker,
-  .tower-sticker-die {
-    transition: opacity 150ms ease, filter 150ms ease, box-shadow 150ms ease;
+  .tower-sticker-die,
+  .skill-sticker-art {
+    transition: opacity 150ms ease, filter 150ms ease;
   }
 }
 
